@@ -39,6 +39,15 @@ adds detail and wins for that repo.
   Cloud models are only for tests (through a spend cap) or an off-by-default
   last resort.
 
+## Chat
+
+- **Mattermost is the chat hub for the whole AI stack.** Wizard talks to the
+  AI apps there, and new apps that chat, alert or report join it as their own
+  bot (FAITH's bot, Atlas's `atlas` bot) rather than a new chat app. The
+  privacy rule still holds: group channels get household tokens, DMs the
+  person's own. Alerts that must reach a phone with no Mattermost can also go
+  through ntfy or Home Assistant.
+
 ## Code
 
 - Pin dependencies to exact versions at least two weeks old.

@@ -51,6 +51,7 @@ flowchart TB
   dash --> faith & titan & atlas & orb & ha
   dash -- gadget ws --> hermes
   atlas -- sync --> overseer
+  faith & atlas -- bots --> mm[Mattermost]
   plaid --> firefly
   coin --> firefly & plaid
   omi --> wiki & allg
