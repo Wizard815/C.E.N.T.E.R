@@ -28,7 +28,7 @@ more on each card, plus a chat that can fix the common things itself.
 
 | Who | Why | How |
 |---|---|---|
-| titan-hands | the only process with the Docker socket and AMP login | private network, its own allowlist; can also run on another PC and dial home |
+| titan-hands | the only process with the Docker socket and AMP login | private network, its own allowlist. A remote version for another PC was built but is missing from GitHub ([hive](../docs/hive.md#known-gaps)) |
 | [Argos](argos.md) | `titan-guard`, `titan-agent`, `titan-fallback` | `/v1` |
 | Hermes | incident hooks, quiet mode | signed webhook |
 | [D.A.S.H](dash.md) | glance | `GET /api/glance`, read-only |

@@ -12,7 +12,7 @@ and devices that reach all of it.
 | Machine | What runs there |
 |---|---|
 | **Unraid server** | almost everything: Argos and its model engines, Overseer, FAITH, T.I.T.A.N, Orb, Coinpile, ALLGlance, the wiki's Obsidian container, Home Assistant, Immich, Homebox, Forgejo, B.M.O, the A.U.T.O hub, the media stack. 2 or more MI50s for models, an NVIDIA P4 |
-| **Second PC** | 1 more MI50 with its own llama.cpp. Joins Argos as a GPU node; can also host a remote titan-hands, an Overseer relay and faith-remote |
+| **Second PC** | 1 more MI50 with its own llama.cpp. Joins Argos as a GPU node; can also host a remote titan-hands, an Overseer relay and faith-remote. How to add one: [Join the hive](hive.md) |
 | **Hermes box** | Hermes Agent and Hermes Studio (moving from an Intel NUC to a new machine, and also packaged as one Unraid container) |
 | **Wizard's Windows PC, Pi, others** | an A.U.T.O agent each |
 | **The truck** | A.T.L.A.S: a Pi 3B+ ("Big_Mama"), an ESP32-C3 ("Lil_Guy"), a reserve battery ("The_Juice") |

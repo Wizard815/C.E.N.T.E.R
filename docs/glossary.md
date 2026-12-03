@@ -52,6 +52,8 @@ spelled with dots (F.A.I.T.H), but repos lowercase them when cloned
 | **household view** | FAITH or the wiki acting for the whole family (shared screen, family chat, unknown voice). Uses household tokens only |
 | **person view** | acting for one signed-in person with their own tokens |
 | **roles** | FAITH: admin, parent, kid-pro, kid-lite. T.I.T.A.N: friend, family, owner |
+| **hive** | the whole lab (FAITH is the bee). The Unraid server is the main hive; other computers join as children. See [hive](hive.md) |
+| **child connector** | a small service on another computer that dials home to one app: argos-node, Overseer relay, faith-remote, remote titan-hands, auto-agent |
 | **mod** | a plug-in feature: DASH mods, Atlas mods, Alexandria house rules. See [mods](mods.md) |
 | **dash-mod v1** | the small JSON frame format DASH mods speak (≤240 bytes) |
 | **Argos name / alias** | the model name an app asks for (`faith`, `titan-guard`, `auto-decide`); Wizard picks the real model in Argos |

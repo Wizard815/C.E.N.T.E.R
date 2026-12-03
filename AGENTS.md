@@ -18,7 +18,7 @@ on any of them, read this repo first.
 | Path | What |
 |---|---|
 | `README.md` | front page and index |
-| `docs/` | cross-cutting pages: overview, glossary, connections, ports, rules, mods, repos, open items |
+| `docs/` | cross-cutting pages: overview, glossary, connections, ports, rules, hive (adding computers), mods, repos, open items |
 | `systems/` | one page per system, all in the same shape (below) |
 | `LICENSE`, `docs/LICENSING.md` | PolyForm Shield 1.0.0 |
 
