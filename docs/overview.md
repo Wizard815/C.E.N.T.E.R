@@ -63,7 +63,7 @@ and devices that reach all of it.
 | [UpstreamManager + Forgejo](../systems/forge.md) | fork/upstream management and the private Git forge with runners |
 | [B.M.O](../systems/bmo.md) | Godot game test lab over MCP |
 | [D.A.S.H](../systems/dash.md) | pocket ESP32 touchscreen + one phone app; everything else plugs in as mods |
-| [S.C.R.E.E.N](../systems/screen.md) | idea: in-dash ESP32-S3 touchscreen for the truck, DASH's brother |
+| [S.C.R.E.E.N](../systems/screen.md) | in-dash ESP32-S3 touchscreen for the truck, DASH's brother, with Ask FAITH (own repo, early) |
 | [A.T.L.A.S](../systems/atlas.md) | the truck's own small homelab, syncs home |
 | [ALLGlance](../systems/allglance.md) | family calendar, tasks, life events as one MCP + REST + CalDAV surface |
 | [Money](../systems/money.md) | Coinpile (friendly Firefly III view + agent + trading) and the Plaid-to-Firefly connector |

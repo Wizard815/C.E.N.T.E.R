@@ -13,6 +13,7 @@ wrote it; "fork" means it tracks someone else's project.
 | B.M.O | b.m.o | own | main | Shield | [B.M.O](../systems/bmo.md) |
 | D.A.S.H | d.a.s.h | own | main | Shield | [D.A.S.H](../systems/dash.md) |
 | A.T.L.A.S | a.t.l.a.s | own | main | Shield | [A.T.L.A.S](../systems/atlas.md) |
+| S.C.R.E.E.N | s.c.r.e.e.n | own | main | Shield | [S.C.R.E.E.N](../systems/screen.md) |
 | C.E.N.T.E.R | c.e.n.t.e.r | own | main | Shield | this wiki |
 | pondering-orb | pondering-orb | own | main | Shield | [Orb](../systems/orb.md) |
 | LLM-will-remember-this | llm-will-remember-this | own | main | Shield (Obsidian plugins keep theirs) | [Wiki](../systems/wiki.md) |
