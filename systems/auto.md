@@ -7,7 +7,7 @@ fixes what it can after Wizard says Yes. Like T.I.T.A.N, but for Wizard alone
 and across machines.
 
 - **Repo:** [Wizard815/A.U.T.O](https://github.com/Wizard815/A.U.T.O) (Go)
-- **Runs on:** a hub on Unraid (port 8140) plus `auto-agent` on each machine; a bootable USB stick for checking a PC
+- **Runs on:** a hub on Unraid (port 8140; the Unraid box's own agent runs inside that container, next to a Docker socket proxy) plus `auto-agent` on each other machine; a bootable USB stick for checking a PC
 - **Status:** built; stick tested in a VM only, as of 2026-12-03
 
 ## What it does: the 95/5 split

@@ -24,6 +24,20 @@ adds detail and wins for that repo.
   Overseer relays and faith-remote all call home; nothing new listens on a
   remote machine (Argos nodes' model port is the one exception).
 
+## Containers
+
+- **One container per app on Unraid, where it's safe.** Wizard prefers it:
+  fewer containers and fewer folder permissions to get right. Helpers that
+  only exist to split a program in two get folded in as an all-in-one option:
+  A.U.T.O runs the Unraid agent inside the hub; FAITH, Overseer and Milaclone
+  have a `Dockerfile.all-in-one` and an all-in-one compose file.
+- **Kept apart on purpose:** Docker socket proxies and titan-hands (the app
+  never holds the raw socket), the rootless Docker for test runs (B.M.O,
+  Studio), GPU engines Argos starts (their own llama.cpp images), and anything
+  that runs on another machine (A.U.T.O agents, Argos nodes, relays, remote
+  hands, faith-remote). Bundles of other people's images (Odysseus, ALLGlance,
+  Omi, Forgejo) stay as they ship.
+
 ## Data
 
 - **Every model call goes through Argos.** That's how calls get logged for
