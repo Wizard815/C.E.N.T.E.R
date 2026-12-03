@@ -56,7 +56,7 @@ when it joins.
 | **Argos** | `argos-node` next to its own llama.cpp | its GPUs and model files join Argos's pool as `pc2:0`, `pc2:1`... | `ARGOS_NODE_TOKEN` (one shared token today) | [Argos: GPU nodes](https://github.com/Wizard815/argos/blob/main/docs/kb/guides/routing/gpu-nodes.md) |
 | **Overseer** | Overseer in relay mode (no database, no port) | its Docker, Hermes folder or second Argos, sent home; read-only "looks" at containers and logs | `overseer token add pc2 relay` | [Overseer: relays](https://github.com/Wizard815/overseer/blob/main/docs/relay.md) (private repo) |
 | **F.A.I.T.H** | `faith-remote` with that PC's MCP servers | its tools (printer, scans, a local app) as one more FAITH connector | `FAITH_REMOTE_LINK_PC2` (link) + per-view tokens `PC2_TOKEN_<ID>` | [FAITH: remote](https://github.com/Wizard815/F.A.I.T.H/blob/main/docs/remote.md) |
-| **T.I.T.A.N** | a remote `titan-hands` | named fixes on that PC's containers | its own hands token and allowlist | **missing from GitHub, see below** |
+| **T.I.T.A.N** | a remote `titan-hands` | named fixes on that PC's containers | `hands.remotes` entry with `TITAN_HANDS_PC2_TOKEN` | [T.I.T.A.N: another PC](https://github.com/Wizard815/T.I.T.A.N/blob/main/docs/connect.md#5-another-pc) |
 | **A.U.T.O** | `auto-agent` | health checks, a daily benchmark, fixes from its own list | one-day join code from the hub's **Add a machine** page | [A.U.T.O: agents](https://github.com/Wizard815/A.U.T.O/blob/main/docs/agents.md) |
 
 You don't need all five. A GPU box needs Argos (and Overseer and A.U.T.O to
@@ -79,7 +79,10 @@ watch it). A PC with a printer needs faith-remote.
    the PC listing servers and which view gets which tool, then
    `faith doctor`.
 6. **T.I.T.A.N**, if friends or family should be able to restart something
-   there: remote titan-hands (once it's back on GitHub).
+   there: add `hands.remotes: [{name: pc2, token_env: TITAN_HANDS_PC2_TOKEN}]`
+   on titan, run `deploy/remote-hands` on the PC with `TITAN_HOME`, the same
+   token and `TITAN_HANDS_CONTAINERS`, then give that PC's services
+   `host: pc2`. `GET /api/owner/hands` shows whether it's online.
 7. Update C.E.N.T.E.R: the machine table, [ports](ports.md) and
    [connections](connections.md).
 
@@ -105,16 +108,11 @@ watch it). A PC with a printer needs faith-remote.
 - **It shows up but isn't used:** Argos needs the model's machine list to
   name the node and the node to have the `.gguf` file; FAITH needs a token
   for that person and the tool on both lists.
-- **It drops off:** Argos waits 20 s, FAITH 45 s, an Overseer look 90 s.
+- **It drops off:** Argos waits 20 s, FAITH and T.I.T.A.N 45 s, an Overseer look 90 s.
   An Overseer relay keeps a spool while home is down and loses nothing.
 
 ## Known gaps
 
-- **T.I.T.A.N remote titan-hands is missing.** It was built on 2026-12-03
-  (`TITAN_HANDS_HOME`, `hands.remotes`, `host:` per service), but that commit
-  isn't on GitHub: T.I.T.A.N's `main` and branches don't have it. It needs to
-  be rebuilt or found and pushed.
-- All four that are on GitHub were tested with fakes only, never on the real
-  second PC.
+- All five were tested with fakes only, never on the real second PC.
 - Argos uses one shared node token; per-node tokens are an open question.
 - Found containers (Docker discovery) on remote hands weren't built.

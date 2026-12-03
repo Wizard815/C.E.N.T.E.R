@@ -12,16 +12,12 @@ goes stale fast.
 | [T.I.T.A.N #1](https://github.com/Wizard815/T.I.T.A.N/pull/1) | read-only glance for DASH | the DASH TITAN mod |
 | [D.A.S.H #1](https://github.com/Wizard815/D.A.S.H/pull/1) → [#2](https://github.com/Wizard815/D.A.S.H/pull/2) → [#4](https://github.com/Wizard815/D.A.S.H/pull/4) | projects screen → the whole mod system → offline truck brain | every DASH mod, the phone app |
 
-## Missing
-
-- **T.I.T.A.N remote titan-hands** (built 2026-12-03 for the second PC) is not on GitHub. See [hive](hive.md#known-gaps).
-
 ## Built, never run for real
 
 - **D.A.S.H, A.T.L.A.S, Lil_Guy:** nothing flashed or run on hardware;
   `truckd` itself is still mostly unwritten. The phone app has never run on a
   phone.
-- **Argos GPU nodes, Overseer relay, faith-remote:**
+- **Argos GPU nodes, remote titan-hands, Overseer relay, faith-remote:**
   tested with fakes only, never on the real second PC.
 - **B.M.O:** rootless Docker sidecar and the Unraid deploy untested; GPU runs
   on hold (CPU only, so it doesn't hog power).
