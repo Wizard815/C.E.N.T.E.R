@@ -86,6 +86,7 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | FAITH → Hermes Studio | projects and jobs for Wizard only | Studio account `owner: wizard`; Studio calls back on FAITH `/mcp` |
 | FAITH → faith-remote | another PC's MCP tools as one connector | remote dials in with a link token |
 | HA voice → FAITH | speech to text, wake words | Wyoming |
+| FAITH, Hermes, phone brain → Atlas | truck status, weather, lights, fob, hotspot as tools | MCP at truckd `/mcp`, read or owner token; every call logged, synced to Overseer |
 | T.I.T.A.N → titan-hands | start/restart/list containers, AMP games | private network, its own allowlist |
 | T.I.T.A.N → Hermes | incident webhook | signed hook |
 | T.I.T.A.N checks → apps | health, uptime, Uptime Kuma, Gatus | HTTP/TCP |

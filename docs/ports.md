@@ -11,6 +11,7 @@ repo before trusting a row; a few are known clashes.
 | 3015 | SwarmVault viewer (wiki graph trial) | bound to the LAN IP |
 | 3033 | Overseer's Grafana | profile `grafana` |
 | 3923 | Truck Share (copyparty) on Atlas | in the truck |
+| 8080 | Atlas truckd API and `/mcp` | in the truck; also over WireGuard |
 | 4321, 8383 | milaclone-mcp board, its MCP | |
 | 5000 | fan-bridge | |
 | 5001 | UpstreamManager | where Studio's Upstream tab looks |

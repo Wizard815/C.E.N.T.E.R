@@ -25,13 +25,19 @@ photo share, GPS, weather and OBD2. Atlas is also a DASH mod.
 - **Ask the truck:** home Argos first, then the phone's offline model, then
   cloud (off by default). The Pi runs no model.
 - **Editions:** Atlas Lite (one Pi) and Atlas-PAC (backpack).
+- **Agents (MCP):** `POST /mcp` lets any MCP client use the truck. Read
+  tokens only read. Changing tools need an owner token and `confirm`. Start
+  is refused while moving or when speed is unknown. Mechanic mode lets agents
+  only lock and turn things off. Every call is logged and synced to Overseer.
+  Runs in the demo; not yet wired into truckd's `main`.
 
 ## Talks to
 
 | Who | Why | How |
 |---|---|---|
 | [D.A.S.H](dash.md), [S.C.R.E.E.N](screen.md), phone app | show and control the truck | dash-mod v1 frames, BLE, truckd HTTP |
-| [Overseer](overseer.md) | trip records | sync when home |
+| [Overseer](overseer.md) | trip records, agent action log (`kind: truck_agent`) | sync when home |
+| [FAITH](faith.md), [Hermes](hermes.md), phone brain | use the truck as tools | MCP at `/mcp`, read or owner token ([docs/agents.md](https://github.com/Wizard815/A.T.L.A.S/blob/main/docs/agents.md)) |
 | Unraid | files | sync when home |
 | Home Assistant | live state | MQTT discovery |
 | [Argos](argos.md) | answers | over home link or LTE |
@@ -42,5 +48,6 @@ photo share, GPS, weather and OBD2. Atlas is also a DASH mod.
 [docs/start-here.md](https://github.com/Wizard815/A.T.L.A.S/blob/main/docs/start-here.md),
 [docs/system-map.md](https://github.com/Wizard815/A.T.L.A.S/blob/main/docs/system-map.md),
 [docs/api.md](https://github.com/Wizard815/A.T.L.A.S/blob/main/docs/api.md),
+[docs/agents.md](https://github.com/Wizard815/A.T.L.A.S/blob/main/docs/agents.md),
 [docs/power.md](https://github.com/Wizard815/A.T.L.A.S/blob/main/docs/power.md),
 [docs/editions.md](https://github.com/Wizard815/A.T.L.A.S/blob/main/docs/editions.md)
