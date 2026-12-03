@@ -38,7 +38,7 @@ spelled with dots (F.A.I.T.H), but repos lowercase them when cloned
 | Name | What |
 |---|---|
 | **Big_Mama** | the truck's Raspberry Pi 3B+, the Atlas brain (runs `truckd`) |
-| **Lil_Guy** | the ESP32-C3 SuperMini "bridge": the only always-on chip; wakes Big_Mama, runs the fob and timer, talks ESP-NOW to DASH |
+| **Lil_Guy** | the "bridge" board (Seeed XIAO ESP32C6, chosen 2026-12-03): the only always-on chip; wakes Big_Mama, runs the fob and timer, talks ESP-NOW to DASH |
 | **The_Juice** | the reserve battery |
 | **Atlas Lite** | one-Pi edition with fewer mods |
 | **Atlas-PAC** | a Pi Zero 2 W backpack edition that takes the truck's 4G when you walk away |

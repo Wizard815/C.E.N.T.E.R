@@ -15,7 +15,7 @@ and devices that reach all of it.
 | **Second PC** | 1 more MI50 with its own llama.cpp. Joins Argos as a GPU node; can also host a remote titan-hands, an Overseer relay and faith-remote. How to add one: [Join the hive](hive.md) |
 | **Hermes box** | Hermes Agent and Hermes Studio (moving from an Intel NUC to a new machine, and also packaged as one Unraid container) |
 | **Wizard's Windows PC, Pi, others** | an A.U.T.O agent each |
-| **The truck** | A.T.L.A.S: a Pi 3B+ ("Big_Mama"), an ESP32-C3 ("Lil_Guy"), a reserve battery ("The_Juice") |
+| **The truck** | A.T.L.A.S: a Pi 3B+ ("Big_Mama"), an ESP32C6 bridge ("Lil_Guy"), a reserve battery ("The_Juice") |
 | **Handhelds** | D.A.S.H (ESP32 touchscreen), phones (DASH app, FAITH app, Orb app, Omi app) |
 
 ## The layers
