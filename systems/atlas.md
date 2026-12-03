@@ -7,7 +7,7 @@ Assistant. While driving or in Share mode it runs the truck's Wi-Fi, a guest
 photo share, GPS, weather and OBD2. Atlas is also a DASH mod.
 
 - **Repo:** [Wizard815/A.T.L.A.S](https://github.com/Wizard815/A.T.L.A.S) (Go for `truckd`)
-- **Hardware:** Big_Mama (Pi 3B+), Lil_Guy (ESP32-C3 SuperMini bridge, the only always-on chip), The_Juice (LTO reserve battery), USB 4G modem, two Wi-Fi radios, SSD
+- **Hardware:** Big_Mama (Pi 3B+), Lil_Guy (Seeed XIAO ESP32C6 bridge, the only always-on chip; chosen 2026-12-03), The_Juice (LTO reserve battery), USB 4G modem, two Wi-Fi radios, SSD
 - **Status:** designed, parts of `truckd` written, nothing run on the truck, as of 2026-12-03
 
 ## What it does
@@ -35,6 +35,7 @@ photo share, GPS, weather and OBD2. Atlas is also a DASH mod.
 | Unraid | files | sync when home |
 | Home Assistant | live state | MQTT discovery |
 | [Argos](argos.md) | answers | over home link or LTE |
+| Mattermost | alerts to `~truck`, the owner asks the truck in a DM | `atlas` bot, REST posts, token in env ([docs/mattermost.md](https://github.com/Wizard815/A.T.L.A.S/blob/main/docs/mattermost.md)) |
 
 ## Where to read more
 

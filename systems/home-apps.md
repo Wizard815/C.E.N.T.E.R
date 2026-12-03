@@ -11,7 +11,7 @@ repo of Wizard's.
 | **Mealie** | 8110 | recipes | |
 | **Uptime Kuma** | 3002 | uptime | T.I.T.A.N, Orb |
 | **ntfy** | | push alerts | FAITH, Orb, T.I.T.A.N |
-| **Mattermost** | | family chat | FAITH's bot (personal, family, parents chats) |
+| **Mattermost** | | the chat hub for the whole AI stack, and family chat | FAITH's bot (personal, family, parents chats); Atlas's `atlas` bot (`~truck` alerts, owner DM); new chatting apps join as their own bot |
 | **Plex, Sonarr, Radarr, Prowlarr, SABnzbd, Bazarr, Tautulli, Seerr** | | the media stack | Orb widgets, T.I.T.A.N cards; anime gets dual audio via separate `*-dub` instances |
 | **Unmanic** | 8888 | media transcoding | [Arbiter](arbiter.md) plugins |
 | **AMP** | | game servers (Enshrouded) | T.I.T.A.N starts or restarts single games |
