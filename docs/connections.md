@@ -1,0 +1,124 @@
+# Who talks to whom
+
+_As of 2026-12-03._ Each row is one connection: who starts it, who answers,
+what for, and how it's authenticated. There's no single sign-on: every app has
+its own tokens and logins.
+
+## The map
+
+```mermaid
+flowchart TB
+  subgraph Brain
+    argos[(Argos /v1)]
+    engines[llama.cpp fork · whisper fork · Kokoro · sidecars]
+    node[argos-node on 2nd PC]
+  end
+  subgraph Memory
+    overseer[(Overseer)]
+    wiki[(Wiki vault + MCP bridge)]
+  end
+  faith[F.A.I.T.H]
+  titan[T.I.T.A.N]
+  hands[titan-hands]
+  orb[Pondering Orb]
+  studio[Hermes Studio]
+  hermes[Hermes Agent]
+  um[UpstreamManager]
+  forge[Forgejo]
+  auto[A.U.T.O hub]
+  agents[A.U.T.O agents]
+  bmo[B.M.O]
+  omi[Omi]
+  allg[ALLGlance]
+  coin[Coinpile]
+  plaid[Plaid connector]
+  firefly[Firefly III]
+  ha[Home Assistant]
+  dash[D.A.S.H + phone app]
+  atlas[A.T.L.A.S truckd]
+
+  argos --> engines
+  node -- heartbeat --> argos
+  faith & titan & orb & studio & hermes & omi & coin & auto & overseer --> argos
+  faith --> ha & wiki & allg & coin & orb
+  faith -- studio tools --> studio
+  titan --> hands
+  studio --- hermes
+  um --> forge
+  hermes --> forge
+  agents -- dial out --> auto
+  auto -- push --> overseer
+  dash --> faith & titan & atlas & orb & ha
+  dash -- gadget ws --> hermes
+  atlas -- sync --> overseer
+  plaid --> firefly
+  coin --> firefly & plaid
+  omi --> wiki & allg
+  overseer -. collects .-> argos & ha & faith & titan & omi & bmo
+```
+
+## Model traffic (everything → Argos)
+
+| From | Argos name(s) | Notes |
+|---|---|---|
+| F.A.I.T.H | `faith` (+ lean model) | over `ai_net` |
+| T.I.T.A.N | `titan-guard`, `titan-agent`, `titan-fallback` | guard is small, agent is the main model |
+| A.U.T.O | `auto-decide`, `auto-chat`, `auto-fallback` | |
+| Overseer | embedder, reranker, decision model | Wizard picks them on Overseer's page from Argos's `/v1/models` |
+| Hermes Agent | any | runs on the Hermes box with host networking, so it uses `<unraid-ip>`, not the name `argos` |
+| Hermes Studio | `studio-caveman` (commit summaries) and chat models | |
+| Omi, Coinpile, Alexandria, Odysseus | any | moved onto Argos on 2026-11-25; before that some used Ollama or OpenRouter |
+| Orb (the Golem) | any | |
+
+Argos itself starts model engines and, through `argos-node`, uses a second
+PC's GPUs. Argos's sidebar switch can stop all model traffic (503
+`argos_paused`), and its Callers page shows who called what.
+
+## App to app
+
+| From → To | What for | How |
+|---|---|---|
+| FAITH → Home Assistant | lights, locks, sensors, voice | HA token per view |
+| FAITH → wiki | read/write notes | MCP, per-person or household wiki token |
+| FAITH → ALLGlance | calendar and tasks | MCP/REST, `alg_` person or household token |
+| FAITH → Coinpile, Orb, Immich, Homebox | money summary, tasks, photos, inventory | each app's own token; private items hidden from kids |
+| FAITH → Hermes Studio | projects and jobs for Wizard only | Studio account `owner: wizard`; Studio calls back on FAITH `/mcp` |
+| FAITH → faith-remote | another PC's MCP tools as one connector | remote dials in with a link token |
+| HA voice → FAITH | speech to text, wake words | Wyoming |
+| T.I.T.A.N → titan-hands | start/restart/list containers, AMP games | private network, its own allowlist |
+| T.I.T.A.N → Hermes | incident webhook | signed hook |
+| T.I.T.A.N checks → apps | health, uptime, Uptime Kuma, Gatus | HTTP/TCP |
+| Orb → Unraid agent, Docker proxy, Kuma, UpstreamManager, Studio, Argos, wiki, Milaclone, *arr | the Orb's panels | read-only tokens |
+| Hermes Studio ↔ Studio | federation: messages and tasks between Studios | pairing code, Ed25519-signed requests |
+| Hermes / UpstreamManager → Forgejo | repos, runner jobs | `FORGE_URL`/`FORGE_TOKEN`; jobs get a read-only token only |
+| Coinpile → Firefly III, Plaid connector | read money, remote-control bank sync | Firefly token, connector admin |
+| Plaid connector → Firefly III | approved accounts and transactions | Firefly token |
+| Omi → wiki, ALLGlance, Argos, Hermes, Studio, Orb, Coinpile | opt-in per user in Omi settings | each app's token |
+| A.U.T.O agents → A.U.T.O hub | reports, fix jobs | agents dial out; join keys; stick keys are look-only |
+| A.U.T.O hub ↔ Hermes Studio | read, look, propose | `/mcp` with `AUTO_MCP_TOKEN`; proposals wait for Yes |
+| B.M.O ← agents | start a game test run | one shared MCP endpoint, `BMO_TOKEN` |
+
+## Devices
+
+| From → To | What for | How |
+|---|---|---|
+| D.A.S.H → Hermes Agent | voice chat, cards, approvals | WebSocket `hermes-gadget.v1` on `:8765/gadget` |
+| D.A.S.H → FAITH | family view, Yes/No for held actions, Projects | paired like a wall screen; one token for the phone, one for the ESP |
+| D.A.S.H → T.I.T.A.N | glance of services | `GET /api/glance`, read-only token |
+| D.A.S.H → Orb, Home Assistant | today, tasks; chosen HA entities | tokens; HA toggles off by default |
+| D.A.S.H ↔ A.T.L.A.S | truck data, fob, remote start, files | dash-mod v1 frames over ESP-NOW (via Lil_Guy), MQTT or BLE; owner actions over truckd HTTP |
+| S.C.R.E.E.N → A.T.L.A.S | the same truck data | truckd API + owner token |
+| A.T.L.A.S → home | trip records, files, live state | Overseer, Unraid share, Home Assistant (MQTT discovery) |
+| A.T.L.A.S → brain | "Ask the truck" | home Argos first, else the phone (Termux model), else cloud (off by default) |
+
+## What Overseer collects
+
+Pull collectors: Argos (captures, metrics, callers), Home Assistant, Unraid,
+Docker, Hermes, FAITH (action log), Omi (transcripts, day summaries,
+memories), T.I.T.A.N (events with pseudonyms), Immich (counts only), fan-bridge,
+Forgejo (PR diffs and reviews, opt-in).
+
+Push in: A.U.T.O (metrics, findings, timeline), Arbiter's Media Doctor,
+A.T.L.A.S trips, relays from other machines, and anything via `/api/ingest`.
+
+Never collected for training: money apps (Coinpile, Firefly, Plaid).

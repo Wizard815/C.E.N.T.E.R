@@ -1,0 +1,63 @@
+# Names and words
+
+_As of 2026-12-03._ Wizard names things like ships and crew. Dotted names are
+spelled with dots (F.A.I.T.H), but repos lowercase them when cloned
+(`t.i.t.a.n`, `a.t.l.a.s`).
+
+## Systems
+
+| Name | Stands for | What it is |
+|---|---|---|
+| **Argos** | | the model hub. [page](../systems/argos.md) |
+| **F.A.I.T.H** | Family Agent for Intelligent Tasks & Help | the family assistant; "she". [page](../systems/faith.md) |
+| **L.I.N.K** | Legendary Initiative & Navigation Keeper | FAITH's male counterpart, Wizard's alone. An idea so far. [page](../systems/link.md) |
+| **T.I.T.A.N** | Timely Intelligence for Tasks, Answers, and Navigation | status board and help desk for friends and family. [page](../systems/titan.md) |
+| **A.U.T.O** | Autonomous Upkeep & Troubleshooting Officer | Wizard's own multi-machine auditor (named after WALL-E's autopilot). [page](../systems/auto.md) |
+| **B.M.O** | Button Mashing Operator | Godot game test lab. [page](../systems/bmo.md) |
+| **D.A.S.H** | Direct Agent System Hub | pocket ESP32 touchscreen + phone app; was "PocketAgent". [page](../systems/dash.md) |
+| **S.C.R.E.E.N** | System Control Readout for Engine, Environment and Navigation | in-dash truck touchscreen, DASH's brother. [page](../systems/screen.md) |
+| **A.T.L.A.S** | Adventure Tech: Link, Archive, Sync | the truck's homelab. A DASH mod too. [page](../systems/atlas.md) |
+| **C.E.N.T.E.R** | Central Engine for Networked Tools, Entries & Records | this wiki |
+| **Overseer** | | the homelab's memory and training-data store. [page](../systems/overseer.md) |
+| **Pondering Orb** ("the Orb") | | Wizard's personal command center. [page](../systems/orb.md) |
+| **the Golem** | | the Orb's built-in assistant |
+| **Hermes** | | Hermes Agent (Nous Research, forked) and Hermes Studio (Ekko Studio, forked). [page](../systems/hermes.md) |
+| **Codebox** | | the old Hermes box (an Intel NUC) in the wiki's notes |
+| **Arbiter** | | Unmanic plugins repo (Arbiter service + Media Doctor). [page](../systems/arbiter.md) |
+| **fan-bridge** | | the `ilofanmonitorgpu` app: GPU temps drive iLO fans. [page](../systems/fan-bridge.md) |
+| **ALLGlance** | | calendar, tasks and life events gateway over the GLANCE apps + Vikunja. [page](../systems/allglance.md) |
+| **Coinpile** | | friendly Firefly III view with a money agent. [page](../systems/money.md) |
+| **Alexandria** | | tabletop RPG app. [page](../systems/alexandria.md) |
+| **the wiki** / **LLM will remember this** | | the Obsidian vault. [page](../systems/wiki.md) |
+| **Forgejo** / "the forge" | | private Git server on Unraid. [page](../systems/forge.md) |
+| **forgebot-1 / forgebot-2** | | Forgejo runners: `ubuntu-latest` and `gpu` |
+| **labs** | | stand-in homelab to test FAITH + T.I.T.A.N + Overseer together. [page](../systems/labs.md) |
+
+## Truck hardware
+
+| Name | What |
+|---|---|
+| **Big_Mama** | the truck's Raspberry Pi 3B+, the Atlas brain (runs `truckd`) |
+| **Lil_Guy** | the ESP32-C3 SuperMini "bridge": the only always-on chip; wakes Big_Mama, runs the fob and timer, talks ESP-NOW to DASH |
+| **The_Juice** | the reserve battery |
+| **Atlas Lite** | one-Pi edition with fewer mods |
+| **Atlas-PAC** | a Pi Zero 2 W backpack edition that takes the truck's 4G when you walk away |
+| **truckd** | the Go service on Big_Mama: store, sync, API, GPIO |
+| **Truck Share** | copyparty file share on the truck |
+
+## Words used everywhere
+
+| Word | Meaning |
+|---|---|
+| **household view** | FAITH or the wiki acting for the whole family (shared screen, family chat, unknown voice). Uses household tokens only |
+| **person view** | acting for one signed-in person with their own tokens |
+| **roles** | FAITH: admin, parent, kid-pro, kid-lite. T.I.T.A.N: friend, family, owner |
+| **mod** | a plug-in feature: DASH mods, Atlas mods, Alexandria house rules. See [mods](mods.md) |
+| **dash-mod v1** | the small JSON frame format DASH mods speak (≤240 bytes) |
+| **Argos name / alias** | the model name an app asks for (`faith`, `titan-guard`, `auto-decide`); Wizard picks the real model in Argos |
+| **lean mode** | FAITH's short prompt and few tools for small, phone-class models |
+| **caveman** | a terse reply style that cuts output tokens a lot |
+| **hyft** | how Wizard says `tencent/hy4-flash`, the cheap OpenRouter model used for tests |
+| **fakes / fakeworld** | stand-in services used in tests and demos; nothing touches the real house |
+| **Shield** | PolyForm Shield 1.0.0, Wizard's license for own repos |
+| **ai_net** | the shared Docker network on Unraid that apps use to reach Argos and each other |

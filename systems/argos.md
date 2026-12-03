@@ -1,0 +1,55 @@
+# Argos
+
+The model hub. One OpenAI-compatible endpoint (`/v1`) for every local model:
+ask for a model by name and Argos starts its `llama-server`, places it on the
+GPUs with room, and unloads what isn't needed. Every app's model calls go
+through it.
+
+- **Repo:** [Wizard815/argos](https://github.com/Wizard815/argos) (grew from llama-swap)
+- **Runs on:** Unraid, port 8080 inside `ai_net` (LAN port: check the box, notes say 8081)
+- **Status:** built and running, as of 2026-12-03
+
+## What it does
+
+- **Launch command builder and profiles:** tune each model's `llama-server`
+  flags; each profile shows up as its own model.
+- **GPU scheduler** with live monitoring and benchmarks (ROCm and NVIDIA).
+- **Aliases:** apps ask for names like `faith`, `titan-agent`, `auto-decide`;
+  Wizard points each at a real model. Several aliases can share one loaded
+  model, so they cost no extra VRAM.
+- **Captures:** stores each request and answer (SQLite or Postgres) for
+  Overseer at `GET /api/captures`. Off unless `store.captures.enabled`.
+- **Callers page:** who called which model, by address, key and app.
+  Machines can be named and blocked.
+- **Serving switch:** one sidebar switch stops all model traffic (503).
+- **GPU nodes:** `argos-node` on a second PC sends heartbeats and lends its
+  GPUs; models get a machine list.
+- **Engines:** fronts the mx-llama.cpp fork, the whisper.cpp fork, Kokoro
+  (voice) and sidecar engines it starts on demand.
+- Has its own assistant, MCP endpoint and Prometheus `/metrics`.
+
+## Talks to
+
+| Who | Why | How |
+|---|---|---|
+| every app | model calls | `/v1`, API keys per app |
+| model engines | run models | starts processes or sidecar containers; SSH servers |
+| argos-node | second PC's GPUs | node heartbeat, shared node token |
+| Overseer | captures, metrics, callers | Overseer pulls |
+| Odysseus | its Cookbook launch commands become Argos profiles | |
+
+## Rules that matter
+
+- Apps never name a real model; they use an Argos name.
+- Argos can't add a system prompt per alias. A persona (like L.I.N.K) has to
+  live in the app that chats.
+- `admin` can't log in with the default password; `/mcp` needs a key once a
+  password is set. Postgres sits on its own `argos_db` network.
+
+## Where to read more
+
+- [README](https://github.com/Wizard815/argos/blob/main/README.md),
+  [docs/configuration.md](https://github.com/Wizard815/argos/blob/main/docs/configuration.md),
+  [docs/kb/](https://github.com/Wizard815/argos/tree/main/docs/kb) (guides, incl. GPU nodes)
+- Model picks: one shared main model (Gemma 4 26B-A4B suggested) plus a small
+  always-on one (Gemma 4 E4B) for guards and quick voice. Not decided.
