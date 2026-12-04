@@ -40,6 +40,8 @@ more on each card, plus a chat that can fix the common things itself.
 | Hermes | incident hooks (`needs_owner`, `self_fix`, `back_up`, `needs_look`), quiet mode | signed webhook |
 | Hermes box | deep check | `GET /health`; with the optional key (Hermes's full `API_SERVER_KEY`, no read-only key exists) also `/health/detailed`, `/api/jobs` |
 | Home Assistant, Plex | deep checks | long-lived HA token; `X-Plex-Token`; GETs only |
+| [A.U.T.O](auto.md) | the A.U.T.O tab, owners only: machines, problems, looks, fixes and their Yes | A.U.T.O's run gateway with `TITAN_AUTO_URL`/`TITAN_AUTO_KEY`; the owner's name goes with each answer |
+| Hermes or a script | board, problems, check, and fixes for keys that may say Yes | T.I.T.A.N's own run gateway, `TITAN_GATEWAY_KEY_<CALLER>`; callers act with `TITAN_GATEWAY_ROLE_<CALLER>` and never see personal services |
 | [D.A.S.H](dash.md) | glance | `GET /api/glance`, read-only |
 | [Overseer](overseer.md) | events for training data | Overseer pulls `/api/events`; pseudonyms, not names |
 | [Overseer](overseer.md) | `house_history`: what happened lately | T.I.T.A.N asks for a catch-up embed, then searches; `lookup` token in `TITAN_OVERSEER_TOKEN`; owner only by default, never the room |
@@ -51,6 +53,8 @@ more on each card, plus a chat that can fix the common things itself.
 - Guard model first, fails closed. The allowlist is the real wall.
 - The room is public to everyone signed in, so `/titan` there runs as a
   friend with no personal services.
+- The A.U.T.O tab is owners only, never the room. A.U.T.O keeps its own list
+  and its own Yes.
 
 ## Where to read more
 

@@ -36,6 +36,7 @@ model on how this house works.
 | every collected app | its data | read-only tokens from the vault |
 | Home Assistant, Plex, Hermes box | deep checks (Checkmk style, the same code as T.I.T.A.N): state and numbers every minute into telemetry, a record when a state changes | `HA_TOKEN`, `PLEX_TOKEN`, optional `HERMES_API_KEY`; GETs only |
 | [A.U.T.O](auto.md), [A.T.L.A.S](atlas.md), [Arbiter](arbiter.md) | pushes | ingest tokens |
+| Hermes or a script | status, readiness, search, catch-up embed | run gateway, `OVERSEER_GATEWAY_KEY_<CALLER>`; search and embed run as a `lookup` caller ([run gateway](../docs/run-gateway.md)) |
 | [T.I.T.A.N](titan.md) | looks back (`house_history`) | T.I.T.A.N calls `POST /api/embed` then `GET /api/search` with a `lookup` token: house sources only (`OVERSEER_LOOKUP_SOURCES`), no chats, no Home Assistant, no export |
 
 ## Rules that matter

@@ -99,6 +99,8 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | Plaid connector → Firefly III | approved accounts and transactions | Firefly token |
 | Omi → wiki, ALLGlance, Argos, Hermes, Studio, Orb, Coinpile | opt-in per user in Omi settings | each app's token |
 | A.U.T.O agents → A.U.T.O hub | reports, fix jobs | agents dial out; join keys; stick keys are look-only |
+| T.I.T.A.N → A.U.T.O hub | the owners' A.U.T.O tab: machines, looks, fixes, Yes/No | run gateway `/v1/runs`, `titan` key; `approve` scope for the Yes; owners only |
+| Hermes, scripts → A.U.T.O, T.I.T.A.N, Overseer | start, follow, stop runs | run gateway, one bearer key per caller ([run gateway](run-gateway.md)) |
 | A.U.T.O hub ↔ Hermes Studio | read, look, propose | `/mcp` with `AUTO_MCP_TOKEN`; proposals wait for Yes |
 | B.M.O ← agents | start a game test run | one shared MCP endpoint, `BMO_TOKEN` |
 

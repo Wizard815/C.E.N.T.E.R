@@ -61,5 +61,6 @@ spelled with dots (F.A.I.T.H), but repos lowercase them when cloned
 | **caveman** | a terse reply style that cuts output tokens a lot |
 | **hyft** | how Wizard says `tencent/hy4-flash`, the cheap OpenRouter model used for tests |
 | **fakes / fakeworld** | stand-in services used in tests and demos; nothing touches the real house |
+| **Run gateway** | the shared `/v1/runs` contract of A.U.T.O, T.I.T.A.N and Overseer (start, follow, poll, stop a run with your own key), modelled on Paperclip's Hermes gateway. [page](run-gateway.md) |
 | **Shield** | PolyForm Shield 1.0.0, Wizard's license for own repos |
 | **ai_net** | the shared Docker network on Unraid that apps use to reach Argos and each other |

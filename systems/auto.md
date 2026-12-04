@@ -8,7 +8,7 @@ and across machines.
 
 - **Repo:** [Wizard815/A.U.T.O](https://github.com/Wizard815/A.U.T.O) (Go)
 - **Runs on:** a hub on Unraid (port 8140; one container: the Unraid box's own agent and a Docker gate run inside it) plus `auto-agent` on each other machine; a bootable USB stick for checking a PC
-- **Status:** built; stick tested in a VM only, as of 2026-12-03
+- **Status:** built; stick tested in a VM only, as of 2026-12-04
 
 ## What it does: the 95/5 split
 
@@ -28,6 +28,8 @@ and across machines.
 | [Argos](argos.md) | the two models | `/v1` |
 | [Overseer](overseer.md) | metrics, findings, fixes, incidents | push only (`/api/ingest`, `/api/timeline`) |
 | Hermes Studio | read, look, propose | hub `/mcp`; proposals wait for Yes |
+| [T.I.T.A.N](titan.md) | the owners' A.U.T.O tab: machines, looks, fixes, the Yes | run gateway `/v1/runs` with the `titan` key (`AUTO_GATEWAY_KEY_TITAN`); `approve` scope lets an owner answer there |
+| Hermes or a script | the same ops | run gateway, its own key ([run gateway](../docs/run-gateway.md)) |
 | Docker on Unraid | container health and restarts | through a socket proxy, never the raw socket |
 
 ## Rules that matter
@@ -36,10 +38,13 @@ and across machines.
 - The agent's own `agent.yaml` list is the wall; no shell.
 - Fixes need Wizard's Yes, except ones he ticked as auto for a machine (never
   reboot). Stick machines only look.
+- A.U.T.O stays its own app and its own login. T.I.T.A.N's tab only calls it
+  through the run gateway; a fix there is a proposal like any other.
 
 ## Where to read more
 
 [README](https://github.com/Wizard815/A.U.T.O/blob/main/README.md),
 [docs/agents.md](https://github.com/Wizard815/A.U.T.O/blob/main/docs/agents.md),
 [docs/live-stick.md](https://github.com/Wizard815/A.U.T.O/blob/main/docs/live-stick.md),
-[docs/plugins.md](https://github.com/Wizard815/A.U.T.O/blob/main/docs/plugins.md)
+[docs/plugins.md](https://github.com/Wizard815/A.U.T.O/blob/main/docs/plugins.md),
+[docs/gateway.md](https://github.com/Wizard815/A.U.T.O/blob/main/docs/gateway.md)
