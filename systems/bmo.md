@@ -7,7 +7,7 @@ a virtual screen and Godot MCP Runtime, so an agent can play the game, take
 screenshots, press keys and profile it. People watch on the Godot Dashboard.
 
 - **Repo:** [Wizard815/B.M.O](https://github.com/Wizard815/B.M.O) (Go)
-- **Runs on:** Unraid, port 8070, with its own rootless Docker sidecar (`bmo-docker`)
+- **Runs on:** Unraid, port 8070, one container: the lab and its own rootless Docker for test runs
 - **Status:** built; Unraid deploy untested, GPU runs on hold, as of 2026-12-03
 
 ## What it does

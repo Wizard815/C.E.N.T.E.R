@@ -29,15 +29,16 @@ adds detail and wins for that repo.
 - **One container per app on Unraid.** Wizard's rule: fewer containers and
   fewer folder permissions to get right. Helpers run inside the app's own
   container. Overseer (with its Postgres), A.U.T.O (with the Unraid agent),
-  Orb, FAITH (with the wake words) and Milaclone (board and MCP) are one
+  Orb, FAITH (with the wake words), Milaclone (board and MCP) and B.M.O
+  (with its rootless test Docker inside) are one
   container each by default; the older layouts are kept as `*.split*` files.
 - **Docker access goes through a gate inside the container**, not a socket
   proxy container. The gate runs as root, holds the socket and lets through
   only the calls that app needs; the app runs as an unprivileged user that
   can't open the socket. Overseer and Orb: reads only. A.U.T.O: reads, logs
   and restart.
-- **Kept apart on purpose:** titan-hands (the only fixer with the socket), the
-  rootless Docker for test runs (B.M.O, Studio), GPU engines Argos starts,
+- **Kept apart on purpose (Wizard's call, 2026-12-04):** titan-hands (the
+  only fixer with the socket), Argos's Postgres, GPU engines Argos starts,
   omi-audio (the speech model on the GPU), anything that runs on another
   machine (A.U.T.O agents, Argos nodes, relays, remote hands, faith-remote),
   and bundles of other people's images (Odysseus, ALLGlance, Forgejo).
