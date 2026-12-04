@@ -6,7 +6,7 @@ Home Assistant is her hands; Argos is her brain. Runs entirely on the lab.
 
 - **Repo:** [Wizard815/F.A.I.T.H](https://github.com/Wizard815/F.A.I.T.H)
 - **Runs on:** Unraid, port 8097 (one container: server + web app; the all-in-one image also carries the wake words, port 10400, instead of a separate `faith-wake`), plus a Home Assistant integration
-- **Status:** built, as of 2026-12-03. Family projects are in open [PR #1](https://github.com/Wizard815/F.A.I.T.H/pull/1).
+- **Status:** built, as of 2026-12-04. Family projects are in open [PR #1](https://github.com/Wizard815/F.A.I.T.H/pull/1).
 
 ## What it does
 
@@ -20,6 +20,10 @@ Home Assistant is her hands; Argos is her brain. Runs entirely on the lab.
 - Connectors: Home Assistant, the wiki, ALLGlance, Coinpile, Orb, Immich
   (photos), Homebox (inventory), Hermes Studio (Wizard only), faith-remote
   (another PC's tools), ntfy notifications.
+- **Family wall calendar** (`faith-wall-card` in HA): the family's HA
+  calendars by week, day or month, coloured by person, with dinner, chores,
+  points and countdowns. Private calendars show only to their own person.
+  See [docs/wall.md](https://github.com/Wizard815/F.A.I.T.H/blob/main/docs/wall.md).
 - **Lean mode** for small phone-class models: short prompt, few tools.
 - Family projects (PR #1): a background project per person plus Family and
   Parents, with handoffs between them.
@@ -29,7 +33,7 @@ Home Assistant is her hands; Argos is her brain. Runs entirely on the lab.
 | Who | Why | How |
 |---|---|---|
 | [Argos](argos.md) | the model | `faith` alias over `ai_net` |
-| Home Assistant | the house | token per view |
+| Home Assistant | the house, calendars, meal plan, weather | token per view; only calendars listed in `connectors.homeassistant.calendars` |
 | [Wiki](wiki.md), [ALLGlance](allglance.md) | notes, calendar, tasks | MCP with the view's token |
 | [Coinpile](money.md), [Orb](orb.md), Immich, Homebox | money, tasks, photos, inventory | each app's token |
 | [Hermes Studio](hermes.md) | projects and jobs for Wizard | one Studio account, `owner: wizard` |
