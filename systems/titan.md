@@ -6,7 +6,7 @@ more on each card, plus a chat that can fix the common things itself.
 
 - **Repo:** [Wizard815/T.I.T.A.N](https://github.com/Wizard815/T.I.T.A.N) (Go)
 - **Runs on:** Unraid, port 8130; `titan-hands` on a private network next to it
-- **Status:** built, as of 2026-12-03. The DASH glance is in open [PR #1](https://github.com/Wizard815/T.I.T.A.N/pull/1).
+- **Status:** built, as of 2026-12-04. The DASH glance is in open [PR #1](https://github.com/Wizard815/T.I.T.A.N/pull/1).
 
 ## What it does
 
@@ -33,6 +33,7 @@ more on each card, plus a chat that can fix the common things itself.
 | Hermes | incident hooks, quiet mode | signed webhook |
 | [D.A.S.H](dash.md) | glance | `GET /api/glance`, read-only |
 | [Overseer](overseer.md) | events for training data | Overseer pulls `/api/events`; pseudonyms, not names |
+| [Overseer](overseer.md) | `house_history`: what happened lately | T.I.T.A.N asks for a catch-up embed, then searches; `lookup` token in `TITAN_OVERSEER_TOKEN`; owner only by default, never the room |
 
 ## Rules that matter
 

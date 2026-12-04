@@ -89,6 +89,7 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | FAITH, Hermes, phone brain → Atlas | truck status, weather, lights, fob, hotspot as tools | MCP at truckd `/mcp`, read or owner token; every call logged, synced to Overseer |
 | T.I.T.A.N → titan-hands | start/restart/list containers, AMP games | private network, its own allowlist |
 | T.I.T.A.N → Hermes | incident webhook | signed hook |
+| T.I.T.A.N → Overseer | `house_history`: catch-up embed, then search of house sources | `POST /api/embed`, `GET /api/search`, `lookup` token |
 | T.I.T.A.N checks → apps | health, uptime, Uptime Kuma, Gatus | HTTP/TCP |
 | Orb → Unraid agent, Docker proxy, Kuma, UpstreamManager, Studio, Argos, wiki, Milaclone, *arr | the Orb's panels | read-only tokens |
 | Hermes Studio ↔ Studio | federation: messages and tasks between Studios | pairing code, Ed25519-signed requests |
