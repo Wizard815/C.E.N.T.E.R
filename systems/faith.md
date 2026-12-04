@@ -23,8 +23,16 @@ Home Assistant is her hands; Argos is her brain. Runs entirely on the lab.
 - **Family wall calendar** (`faith-wall-card` in HA): the family's HA
   calendars by week, day or month, coloured by person, with dinner, chores,
   points and countdowns. Private calendars show only to their own person.
+  Notes anyone can leave, a Zone Mode chore timer (can call an HA script),
+  and family photos from Immich when it's quiet. The shared screen only works
+  from the home network (`wall.nets`).
   See [docs/wall.md](https://github.com/Wizard815/F.A.I.T.H/blob/main/docs/wall.md).
 - **Lean mode** for small phone-class models: short prompt, few tools.
+- **Goals file** per person (TELOS idea): kept in mind in their own chats only.
+- **Backups:** `faith export`, `faith restore`, `faith restore-drill`
+  (plain JSON, no sign-in secrets).
+- **Mattermost voice notes:** a voice message is heard by Argos's
+  speech-to-text and answered with a voice file from its text-to-speech.
 - Family projects (PR #1): a background project per person plus Family and
   Parents, with handoffs between them.
 
@@ -45,6 +53,8 @@ Home Assistant is her hands; Argos is her brain. Runs entirely on the lab.
 - Privacy comes from tokens. The household view never gets a person's token;
   group chats answer with household or parents tokens.
 - Every tool call goes through `Agent.wrap` (approval, confirmation, log).
+- Outward actions (send, post, share, buy) need the person's own words,
+  quoted by a checker model with no tools and checked in code, or a Yes.
 - Local models only; no cloud calls, no fonts or assets from the internet.
 
 ## Where to read more
@@ -53,5 +63,8 @@ Home Assistant is her hands; Argos is her brain. Runs entirely on the lab.
 [docs/clients.md](https://github.com/Wizard815/F.A.I.T.H/blob/main/docs/clients.md),
 [docs/home-assistant.md](https://github.com/Wizard815/F.A.I.T.H/blob/main/docs/home-assistant.md),
 [docs/lean.md](https://github.com/Wizard815/F.A.I.T.H/blob/main/docs/lean.md),
+[docs/checker.md](https://github.com/Wizard815/F.A.I.T.H/blob/main/docs/checker.md),
+[docs/backup.md](https://github.com/Wizard815/F.A.I.T.H/blob/main/docs/backup.md),
+[docs/immich.md](https://github.com/Wizard815/F.A.I.T.H/blob/main/docs/immich.md),
 [docs/remote.md](https://github.com/Wizard815/F.A.I.T.H/blob/main/docs/remote.md),
 [docs/roadmap.md](https://github.com/Wizard815/F.A.I.T.H/blob/main/docs/roadmap.md)
