@@ -5,7 +5,7 @@ and front door: a home screen for every app, and an agent that can use them.
 Home Assistant is her hands; Argos is her brain. Runs entirely on the lab.
 
 - **Repo:** [Wizard815/F.A.I.T.H](https://github.com/Wizard815/F.A.I.T.H)
-- **Runs on:** Unraid, port 8097 (one container: server + web app; the all-in-one image also carries the wake words, port 10400, instead of a separate `faith-wake`), plus a Home Assistant integration
+- **Runs on:** Unraid, port 8097 (one container: server, web app and the wake words on port 10400), plus a Home Assistant integration
 - **Status:** built, as of 2026-12-04. Family projects are in open [PR #1](https://github.com/Wizard815/F.A.I.T.H/pull/1).
 
 ## What it does

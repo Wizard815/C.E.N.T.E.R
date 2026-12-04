@@ -22,7 +22,7 @@ person; someone else runs their own container.
 
 | Who | Why | How |
 |---|---|---|
-| Unraid Management Agent, Docker socket proxy, Uptime Kuma | lab health, links | read-only |
+| Unraid Management Agent, Docker (through its built-in read-only gate), Uptime Kuma | lab health, links | read-only |
 | [Argos](argos.md) | the Golem's model | `/v1` |
 | [Hermes Studio](hermes.md), UpstreamManager | agent work, upstream status | tokens |
 | [Wiki](wiki.md), Milaclone, *arr apps, Plex, Firefly, Omi | panels | tokens |

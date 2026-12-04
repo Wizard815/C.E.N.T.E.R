@@ -26,17 +26,23 @@ adds detail and wins for that repo.
 
 ## Containers
 
-- **One container per app on Unraid, where it's safe.** Wizard prefers it:
-  fewer containers and fewer folder permissions to get right. Helpers that
-  only exist to split a program in two get folded in as an all-in-one option:
-  A.U.T.O runs the Unraid agent inside the hub; FAITH, Overseer and Milaclone
-  have a `Dockerfile.all-in-one` and an all-in-one compose file.
-- **Kept apart on purpose:** Docker socket proxies and titan-hands (the app
-  never holds the raw socket), the rootless Docker for test runs (B.M.O,
-  Studio), GPU engines Argos starts (their own llama.cpp images), and anything
-  that runs on another machine (A.U.T.O agents, Argos nodes, relays, remote
-  hands, faith-remote). Bundles of other people's images (Odysseus, ALLGlance,
-  Omi, Forgejo) stay as they ship.
+- **One container per app on Unraid.** Wizard's rule: fewer containers and
+  fewer folder permissions to get right. Helpers run inside the app's own
+  container. Overseer (with its Postgres), A.U.T.O (with the Unraid agent),
+  Orb, FAITH (with the wake words) and Milaclone (board and MCP) are one
+  container each by default; the older layouts are kept as `*.split*` files.
+- **Docker access goes through a gate inside the container**, not a socket
+  proxy container. The gate runs as root, holds the socket and lets through
+  only the calls that app needs; the app runs as an unprivileged user that
+  can't open the socket. Overseer and Orb: reads only. A.U.T.O: reads, logs
+  and restart.
+- **Kept apart on purpose:** titan-hands (the only fixer with the socket), the
+  rootless Docker for test runs (B.M.O, Studio), GPU engines Argos starts,
+  omi-audio (the speech model on the GPU), anything that runs on another
+  machine (A.U.T.O agents, Argos nodes, relays, remote hands, faith-remote),
+  and bundles of other people's images (Odysseus, ALLGlance, Forgejo).
+- **Networks:** apps join `ai_net` (and `proxynat` when a tunnel needs them).
+  No per-app private networks unless a database needs one.
 
 ## Data
 
