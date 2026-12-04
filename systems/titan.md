@@ -21,6 +21,13 @@ more on each card, plus a chat that can fix the common things itself.
   an hour.
 - Triage when something goes down: reads logs and a playbook, picks a listed
   fix or asks Wizard.
+- **Deep checks (Checkmk style):** Home Assistant (unavailable entities,
+  cameras, updates), house air and motion, Plex (streams, converting,
+  libraries; never who is watching) and the Hermes box (gateway, chat
+  platforms, scheduled jobs). Besides up and down they can say "needs a look"
+  (amber): one inbox note and a `needs_look` hook, never triage or self-heal.
+  The checks are a stdlib-only package (`internal/svccheck`) that Overseer
+  keeps a copy of, ready for A.U.T.O if it joins T.I.T.A.N.
 - Docker discovery: found containers show up look-only.
 - Its own logins: friend, family, owner roles; passwords, lockout.
 
@@ -30,7 +37,9 @@ more on each card, plus a chat that can fix the common things itself.
 |---|---|---|
 | titan-hands | the only process with the Docker socket and AMP login | private network, its own allowlist. A remote one on another PC dials home ([hive](../docs/hive.md)) |
 | [Argos](argos.md) | `titan-guard`, `titan-agent`, `titan-fallback` | `/v1` |
-| Hermes | incident hooks, quiet mode | signed webhook |
+| Hermes | incident hooks (`needs_owner`, `self_fix`, `back_up`, `needs_look`), quiet mode | signed webhook |
+| Hermes box | deep check | `GET /health`; with the optional key (Hermes's full `API_SERVER_KEY`, no read-only key exists) also `/health/detailed`, `/api/jobs` |
+| Home Assistant, Plex | deep checks | long-lived HA token; `X-Plex-Token`; GETs only |
 | [D.A.S.H](dash.md) | glance | `GET /api/glance`, read-only |
 | [Overseer](overseer.md) | events for training data | Overseer pulls `/api/events`; pseudonyms, not names |
 | [Overseer](overseer.md) | `house_history`: what happened lately | T.I.T.A.N asks for a catch-up embed, then searches; `lookup` token in `TITAN_OVERSEER_TOKEN`; owner only by default, never the room |
@@ -48,4 +57,5 @@ more on each card, plus a chat that can fix the common things itself.
 [docs/actions.md](https://github.com/Wizard815/T.I.T.A.N/blob/main/docs/actions.md),
 [docs/connect.md](https://github.com/Wizard815/T.I.T.A.N/blob/main/docs/connect.md),
 [docs/models.md](https://github.com/Wizard815/T.I.T.A.N/blob/main/docs/models.md),
-[docs/overseer.md](https://github.com/Wizard815/T.I.T.A.N/blob/main/docs/overseer.md)
+[docs/overseer.md](https://github.com/Wizard815/T.I.T.A.N/blob/main/docs/overseer.md),
+[docs/deep-checks.md](https://github.com/Wizard815/T.I.T.A.N/blob/main/docs/deep-checks.md)

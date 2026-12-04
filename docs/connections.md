@@ -91,6 +91,7 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | T.I.T.A.N → Hermes | incident webhook | signed hook |
 | T.I.T.A.N → Overseer | `house_history`: catch-up embed, then search of house sources | `POST /api/embed`, `GET /api/search`, `lookup` token |
 | T.I.T.A.N checks → apps | health, uptime, Uptime Kuma, Gatus | HTTP/TCP |
+| T.I.T.A.N and Overseer deep checks → Home Assistant, Plex, Hermes box | Checkmk-style OK/WARN/CRIT and numbers | HA long-lived token, `X-Plex-Token`, Hermes API key (optional, full key); GETs only |
 | Orb → Unraid agent, Docker proxy, Kuma, UpstreamManager, Studio, Argos, wiki, Milaclone, *arr | the Orb's panels | read-only tokens |
 | Hermes Studio ↔ Studio | federation: messages and tasks between Studios | pairing code, Ed25519-signed requests |
 | Hermes / UpstreamManager → Forgejo | repos, runner jobs | `FORGE_URL`/`FORGE_TOKEN`; jobs get a read-only token only |
@@ -119,7 +120,8 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 Pull collectors: Argos (captures, metrics, callers), Home Assistant, Unraid,
 Docker, Hermes, FAITH (action log), Omi (transcripts, day summaries,
 memories), T.I.T.A.N (events with pseudonyms), Immich (counts only), fan-bridge,
-Forgejo (PR diffs and reviews, opt-in).
+Forgejo (PR diffs and reviews, opt-in), deep checks of Home Assistant, the
+house, Plex and the Hermes box (state and numbers).
 
 Push in: A.U.T.O (metrics, findings, timeline), Arbiter's Media Doctor,
 A.T.L.A.S trips, relays from other machines, and anything via `/api/ingest`.

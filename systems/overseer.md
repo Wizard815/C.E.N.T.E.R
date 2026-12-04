@@ -34,6 +34,7 @@ model on how this house works.
 |---|---|---|
 | [Argos](argos.md) | captures, metrics, callers; the embedder | pull; `/v1` |
 | every collected app | its data | read-only tokens from the vault |
+| Home Assistant, Plex, Hermes box | deep checks (Checkmk style, the same code as T.I.T.A.N): state and numbers every minute into telemetry, a record when a state changes | `HA_TOKEN`, `PLEX_TOKEN`, optional `HERMES_API_KEY`; GETs only |
 | [A.U.T.O](auto.md), [A.T.L.A.S](atlas.md), [Arbiter](arbiter.md) | pushes | ingest tokens |
 | [T.I.T.A.N](titan.md) | looks back (`house_history`) | T.I.T.A.N calls `POST /api/embed` then `GET /api/search` with a `lookup` token: house sources only (`OVERSEER_LOOKUP_SOURCES`), no chats, no Home Assistant, no export |
 
