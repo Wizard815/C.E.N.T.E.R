@@ -1,6 +1,6 @@
 # Join the hive: adding another computer
 
-_As of 2026-12-03._ FAITH is the bee, so the lab is the **hive**. The Unraid
+_As of 2026-12-04._ FAITH is the bee, so the lab is the **hive**. The Unraid
 server is the main hive. Any other computer (a second PC with a GPU, the
 Hermes box, an office PC with a printer) joins as a **child**: it runs a
 small connector for each app it helps, and that connector **calls home**.
@@ -110,9 +110,15 @@ watch it). A PC with a printer needs faith-remote.
   for that person and the tool on both lists.
 - **It drops off:** Argos waits 20 s, FAITH and T.I.T.A.N 45 s, an Overseer look 90 s.
   An Overseer relay keeps a spool while home is down and loses nothing.
+  Argos stops models on a node that went quiet, so their next request runs
+  on the next machine in their list; a lost node doesn't count as the model
+  crashing. When the node is back, idle models that prefer it move back.
 
 ## Known gaps
 
-- All five were tested with fakes only, never on the real second PC.
+- All five were tested on a two-machine stand-in, never on the real second
+  PC: the labs repo's hive (`lab/hive.sh`, 11 ten-minute rounds on
+  2026-12-03/04, real small models on the CPU, pretend GPUs). See
+  [the run notes](https://github.com/Wizard815/labs/blob/main/notes/2026-12-04-hive.md).
 - Argos uses one shared node token; per-node tokens are an open question.
 - Found containers (Docker discovery) on remote hands weren't built.
