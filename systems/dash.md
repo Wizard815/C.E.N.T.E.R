@@ -6,7 +6,7 @@ day show up on a small screen. Plus one DASH phone app. Formerly PocketAgent.
 
 - **Repo:** [Wizard815/D.A.S.H](https://github.com/Wizard815/D.A.S.H)
 - **Hardware:** Freenove ESP32 4.0" display board (WROOM-32E, 320x480), knob and buttons on an MCP23017, SD card, Li-ion cell
-- **Status:** firmware and Android app built in open stacked PRs (#1 → #2 → #4), nothing flashed or run on a phone yet, as of 2026-12-03
+- **Status:** firmware and Android app built in open stacked PRs (#1 → #2 → #4), nothing flashed or run on a phone yet, as of 2026-12-06
 
 ## What it does
 
@@ -30,7 +30,7 @@ day show up on a small screen. Plus one DASH phone app. Formerly PocketAgent.
 | [T.I.T.A.N](titan.md) | service glance | read-only token |
 | [Orb](orb.md), Home Assistant | today, tasks; chosen entities | tokens |
 | [A.T.L.A.S](atlas.md) | everything truck | dash-mod v1 frames via Lil_Guy (ESP-NOW), truckd HTTP for owner actions |
-| DASH gateway (Wizard's container) | reach home from outside | DASH defines the API; the container doesn't implement it yet |
+| DASH gateway ([`gateway/`](https://github.com/Wizard815/D.A.S.H/tree/main/gateway), port 8150) | reach home from outside: truckd, T.I.T.A.N glance, Omi and FAITH asks, MQTT reports | HTTPS, one gateway token from the phone; the gateway holds its own truckd, T.I.T.A.N, Omi (`omi_dev_`, read only) and FAITH (`fapp_`) tokens. Built, not deployed |
 
 ## Rules that matter
 

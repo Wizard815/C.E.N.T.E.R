@@ -114,6 +114,7 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | D.A.S.H → T.I.T.A.N | glance of services | `GET /api/glance`, read-only token |
 | D.A.S.H → Orb, Home Assistant | today, tasks; chosen HA entities | tokens; HA toggles off by default |
 | D.A.S.H ↔ A.T.L.A.S | truck data, fob, remote start, files | dash-mod v1 frames over ESP-NOW (via Lil_Guy), MQTT or BLE; owner actions over truckd HTTP |
+| DASH phone → DASH gateway → truckd, T.I.T.A.N, Omi, FAITH | reach home and the truck from the road; truck brain home tools | HTTPS `/api/v1/*`, the phone's gateway token only; the gateway holds its own tokens, never confirms FAITH changes ([gateway/](https://github.com/Wizard815/D.A.S.H/tree/main/gateway)) |
 | S.C.R.E.E.N → A.T.L.A.S | the same truck data; Ask FAITH via `POST /api/ask` | truckd API + owner token, MQTT |
 | A.T.L.A.S → home | trip records, files, live state | Overseer, Unraid share, Home Assistant (MQTT discovery) |
 | A.T.L.A.S → brain | "Ask the truck" | home Argos first, else the phone (Termux model), else cloud (off by default) |

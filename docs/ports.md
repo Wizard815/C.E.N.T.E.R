@@ -32,6 +32,7 @@ repo before trusting a row; a few are known clashes.
 | 8111 | Homebox | |
 | 8130 | T.I.T.A.N | titan-hands is on a private network |
 | 8140 | A.U.T.O hub | |
+| 8150 | DASH gateway | behind the reverse proxy with HTTPS |
 | 8190 | Coinpile | |
 | 8407 | Immich | |
 | 8642, 8648 | Hermes API, Hermes Studio (Hermes box) | |

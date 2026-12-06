@@ -43,6 +43,8 @@ goes stale fast.
   passkeys, backups before fixes.
 - **One family roster** shared by FAITH, the wiki and ALLGlance; a
   per-person events calendar.
-- **DASH gateway** container doesn't implement DASH's gateway API yet.
+- **DASH gateway:** built in D.A.S.H `gateway/` but not deployed; Wizard's
+  current container still has to be swapped for it. T.I.T.A.N's
+  `/api/glance` waits on T.I.T.A.N PR #1.
 - **Omi:** re-encrypting an old install under a private key.
 - **Argos:** the activity table grows forever when persistent.
