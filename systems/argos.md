@@ -7,7 +7,7 @@ through it.
 
 - **Repo:** [Wizard815/argos](https://github.com/Wizard815/argos) (grew from llama-swap)
 - **Runs on:** Unraid, port 8080 inside `ai_net` (LAN port: check the box, notes say 8081)
-- **Status:** built and running, as of 2026-12-03
+- **Status:** built and running, as of 2026-12-06
 
 ## What it does
 
@@ -24,6 +24,10 @@ through it.
 - **Callers page:** who called which model, by address, key and app.
   Machines can be named and blocked.
 - **Serving switch:** one sidebar switch stops all model traffic (503).
+- **Apps and the scheduler:** apps read `GET /api/schedule/status` (what is
+  loaded, which app uses each model, what waits) and send
+  `X-Argos-Priority: low|high` on a request. A key's "scheduler access" is
+  `read` (default), `control` (load, unload, keep, holds, high) or `none`.
 - **GPU nodes:** `argos-node` on a second PC sends heartbeats and lends its
   GPUs; models get a machine list.
 - **Engines:** fronts the mx-llama.cpp fork, the whisper.cpp fork, Kokoro
@@ -38,6 +42,7 @@ through it.
 | model engines | run models | starts processes or sidecar containers; SSH servers |
 | argos-node | second PC's GPUs | node heartbeat, shared node token |
 | Overseer | captures, metrics, callers | Overseer pulls |
+| T.I.T.A.N, FAITH, scripts | plan calls around what is loaded | `GET /api/schedule/status` with their key; `control` keys may load/unload/keep |
 | Odysseus | its Cookbook launch commands become Argos profiles | |
 
 ## Rules that matter
@@ -47,6 +52,9 @@ through it.
   live in the app that chats.
 - `admin` can't log in with the default password; `/mcp` needs a key once a
   password is set. Postgres sits on its own `argos_db` network.
+- Keys never open Settings -> Security, Providers or MCP. Scheduler access
+  only limits keys once the page has a password; without one those paths are
+  open to anyone on the network.
 
 ## Where to read more
 
