@@ -1,6 +1,6 @@
 # Ports
 
-_As of 2026-12-03._ Default host ports from each repo's compose or docs.
+_As of 2026-12-06._ Default host ports from each repo's compose or docs.
 Inside `ai_net`, apps use the container name (`http://argos:8080`). Check the
 repo before trusting a row; a few are known clashes.
 
@@ -20,6 +20,7 @@ repo before trusting a row; a few are known clashes.
 | 8000 | mx-llama.cpp server | clashes with Omi backend's default |
 | 8070 | B.M.O | dashboard, API, `/mcp` |
 | 8080 / 8081 | Argos | 8080 inside `ai_net`, 8081 on the LAN (confirm on the box) |
+| 8082 | Argos Builder | |
 | 8085, 8790, 8181 | Omi (omi-local) services | bound to 127.0.0.1 by default |
 | 8089 | argos-node (second PC) | model traffic only |
 | 8090 | ALLGlance gateway | **clashes** with Alexandria's internal 8090 |

@@ -12,7 +12,9 @@ through it.
 ## What it does
 
 - **Launch command builder and profiles:** tune each model's `llama-server`
-  flags; each profile shows up as its own model.
+  flags; each profile shows up as its own model. The same builder also runs
+  on its own as [Argos Builder](argos-builder.md), for llama-swap, LiteLLM
+  and Open WebUI configs.
 - **GPU scheduler** with live monitoring and benchmarks (ROCm and NVIDIA).
 - **Aliases:** apps ask for names like `faith`, `titan-agent`, `auto-decide`;
   Wizard points each at a real model. Several aliases can share one loaded

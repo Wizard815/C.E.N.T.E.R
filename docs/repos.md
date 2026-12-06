@@ -1,11 +1,12 @@
 # Every repo
 
-_As of 2026-12-03._ All under `github.com/Wizard815`. "Own" means Wizard
+_As of 2026-12-06._ All under `github.com/Wizard815`. "Own" means Wizard
 wrote it; "fork" means it tracks someone else's project.
 
 | Repo | Clone folder | Kind | Default branch | License | System page |
 |---|---|---|---|---|---|
 | argos | argos | own (grew from llama-swap) | main | Shield (llama-swap part MIT) | [Argos](../systems/argos.md) |
+| argos-builder | argos-builder | own (from Argos's builder) | main | Shield | [Argos Builder](../systems/argos-builder.md) |
 | F.A.I.T.H | f.a.i.t.h | own | main | Shield | [FAITH](../systems/faith.md) |
 | T.I.T.A.N | t.i.t.a.n | own | main | Shield | [T.I.T.A.N](../systems/titan.md) |
 | overseer | overseer | own, **private** | main | Shield | [Overseer](../systems/overseer.md) |

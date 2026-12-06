@@ -33,7 +33,7 @@ It's written for two readers:
 
 | Group | Systems |
 |---|---|
-| Brain (models) | [Argos](systems/argos.md) · [L.I.N.K](systems/link.md) · [Model engines](systems/engines.md) |
+| Brain (models) | [Argos](systems/argos.md) · [Argos Builder](systems/argos-builder.md) · [L.I.N.K](systems/link.md) · [Model engines](systems/engines.md) |
 | Front doors (people talk to these) | [F.A.I.T.H](systems/faith.md) · [T.I.T.A.N](systems/titan.md) · [Pondering Orb](systems/orb.md) · [Omi](systems/omi.md) |
 | Memory | [Overseer](systems/overseer.md) · [The wiki (LLM will remember this)](systems/wiki.md) |
 | Upkeep | [A.U.T.O](systems/auto.md) · [Fan bridge](systems/fan-bridge.md) · [Arbiter](systems/arbiter.md) |
