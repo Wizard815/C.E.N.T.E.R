@@ -18,6 +18,7 @@ and it can run a JBOD's drive-bay fans on an ESP32.
 | iLO | set fan minimum | iLO API |
 | [Argos](argos.md) | models loading, requests in flight (optional) | `GET /running`, `GET /api/inflight`, fan-bridge pulls; `ARGOS_API_KEY` if Argos has keys |
 | [Overseer](overseer.md) | temps and fan speeds | `/metrics`, Overseer pulls |
+| Docker (Unraid) | thermal guard: restart/stop listed engines at 95 °C junction (optional, off by default) | `fan-bridge-docker-proxy`, restart-only socket proxy (`POST=1`, `ALLOW_RESTARTS=1`, `CONTAINERS=0`) |
 
 `FAN_BRIDGE_TOKEN` guards every write; nothing can be changed until it's set.
 
