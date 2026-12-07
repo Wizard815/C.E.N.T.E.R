@@ -9,14 +9,14 @@ and it can run a JBOD's drive-bay fans on an ESP32.
 
 - **Repo:** [Wizard815/ilofanmonitorgpu](https://github.com/Wizard815/ilofanmonitorgpu)
 - **Runs on:** Unraid (HPE ML350 Gen10, iLO 5), port 5000
-- **Status:** running, as of 2026-12-05
+- **Status:** running, as of 2026-12-07
 
 ## Talks to
 
 | Who | Why | How |
 |---|---|---|
 | iLO | set fan minimum | iLO API |
-| [Argos](argos.md) | models loading, requests in flight (optional) | `GET /running`, `GET /api/inflight`, fan-bridge pulls; `ARGOS_API_KEY` if Argos has keys |
+| [Argos](argos.md) | what each MI50 holds, for which app, loading and queued requests (optional) | `GET /api/schedule/status` (falls back to `/running` + `/api/inflight`), fan-bridge pulls; `ARGOS_API_KEY` with scheduler access `read` |
 | [Overseer](overseer.md) | temps and fan speeds | `/metrics`, Overseer pulls |
 | Docker (Unraid) | thermal guard: restart/stop listed engines at 95 °C junction (optional, off by default) | `fan-bridge-docker-proxy`, restart-only socket proxy (`POST=1`, `ALLOW_RESTARTS=1`, `CONTAINERS=0`) |
 
