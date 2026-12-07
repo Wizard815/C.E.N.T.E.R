@@ -60,16 +60,27 @@ flowchart TB
 
 ## Model traffic (everything → Argos)
 
-| From | Argos name(s) | Notes |
-|---|---|---|
-| F.A.I.T.H | `faith` (+ lean model) | over `ai_net` |
-| T.I.T.A.N | `titan-guard`, `titan-agent`, `titan-fallback` | guard is small, agent is the main model |
-| A.U.T.O | `auto-decide`, `auto-chat`, `auto-fallback` | |
-| Overseer | embedder, reranker, decision model | Wizard picks them on Overseer's page from Argos's `/v1/models` |
-| Hermes Agent | any | runs on the Hermes box with host networking, so it uses `<unraid-ip>`, not the name `argos` |
-| Hermes Studio | `studio-caveman` (commit summaries) and chat models | |
-| Omi, Coinpile, Alexandria, Odysseus | any | moved onto Argos on 2026-11-25; before that some used Ollama or OpenRouter |
-| Orb (the Golem) | any | |
+| From | Argos name(s) | `X-Argos-App` | Sends `low` for | Notes |
+|---|---|---|---|---|
+| F.A.I.T.H | `faith` (+ lean model) | `FAITH` | project threads, turns that went to the background | over `ai_net` |
+| T.I.T.A.N | `titan-guard`, `titan-agent`, `titan-fallback` | `titan` | self-heal triage | guard is small, agent is the main model |
+| A.U.T.O | `auto-decide`, `auto-chat`, `auto-fallback` | `auto` | the decision model, the chat model's first look at an incident | |
+| Overseer | embedder, reranker, decision model | `overseer` | daily and live embedding runs | Wizard picks them on Overseer's page from Argos's `/v1/models` |
+| Hermes Agent | any | `hermes`, only if set in its config (`model.default_headers`) | nothing | runs on the Hermes box with host networking, so it uses `<unraid-ip>`, not the name `argos` |
+| Hermes Studio | `studio-caveman` (commit summaries) and chat models | `hermes-studio` (commit summaries) | nothing | |
+| Orb (the Golem) | any | `orb` | morning brief, market research | |
+| Coinpile | any | `coinpile` | AI categories | home-network servers only |
+| Alexandria | any | `Alexandria` | priority 0 work (embeddings, story bible, summaries, Minerva's suggestions); GM and live transcript send `high` | home-network servers only |
+| UpstreamManager | any | `upstream-manager` | memory work (facts, day logs, cleanup) | |
+| Odysseus | any | `Odysseus` | nothing | self-hosted servers only |
+| Omi | any | none (Argos goes by its key or User-Agent) | nothing | through its own merge proxy |
+
+How Argos uses these headers: `low` never makes Argos unload another app's
+model; the call waits for room. `high` only counts from a key with scheduler
+access `control`. A person waiting on an answer sends no priority. See
+Argos's [apps and the scheduler](https://github.com/Wizard815/argos/blob/main/docs/kb/guides/routing/apps-and-the-scheduler.md).
+Overseer records Argos's scheduler (`GET /api/schedule/status`) each time it
+changes, so training data shows which app held which model when.
 
 Argos itself starts model engines and, through `argos-node`, uses a second
 PC's GPUs. Argos's sidebar switch can stop all model traffic (503
@@ -121,7 +132,7 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 
 ## What Overseer collects
 
-Pull collectors: Argos (captures, metrics, callers), Home Assistant, Unraid,
+Pull collectors: Argos (captures, metrics, callers, scheduler), Home Assistant, Unraid,
 Docker, Hermes, FAITH (action log), Omi (transcripts, day summaries,
 memories), T.I.T.A.N (events with pseudonyms), Immich (counts only), fan-bridge,
 Forgejo (PR diffs and reviews, opt-in), deep checks of Home Assistant, the

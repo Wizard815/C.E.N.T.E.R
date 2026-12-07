@@ -7,7 +7,7 @@ through it.
 
 - **Repo:** [Wizard815/argos](https://github.com/Wizard815/argos) (grew from llama-swap)
 - **Runs on:** Unraid, port 8080 inside `ai_net` (LAN port: check the box, notes say 8081)
-- **Status:** built and running, as of 2026-12-06
+- **Status:** built and running, as of 2026-12-07
 
 ## What it does
 
@@ -28,6 +28,9 @@ through it.
   loaded, which app uses each model, what waits) and send
   `X-Argos-Priority: low|high` on a request. A key's "scheduler access" is
   `read` (default), `control` (load, unload, keep, holds, high) or `none`.
+  Every app of Wizard's sends `X-Argos-App` and `low` for background work
+  (table in [connections](../docs/connections.md#model-traffic-everything--argos)),
+  as of 2026-12-07.
 - **GPU nodes:** `argos-node` on a second PC sends heartbeats and lends its
   GPUs; models get a machine list.
 - **Engines:** fronts the mx-llama.cpp fork, the whisper.cpp fork, Kokoro
