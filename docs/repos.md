@@ -1,6 +1,6 @@
 # Every repo
 
-_As of 2026-12-06._ All under `github.com/Wizard815`. "Own" means Wizard
+_As of 2026-12-12._ All under `github.com/Wizard815`. "Own" means Wizard
 wrote it; "fork" means it tracks someone else's project.
 
 | Repo | Clone folder | Kind | Default branch | License | System page |
@@ -12,6 +12,7 @@ wrote it; "fork" means it tracks someone else's project.
 | overseer | overseer | own, **private** | main | Shield | [Overseer](../systems/overseer.md) |
 | A.U.T.O | a.u.t.o | own | main | Shield | [A.U.T.O](../systems/auto.md) |
 | B.M.O | b.m.o | own | main | Shield | [B.M.O](../systems/bmo.md) |
+| drawtoasset | drawtoasset | own | main | Shield (Blender is GPL, downloaded into the image) | [drawtoasset](../systems/drawtoasset.md) |
 | D.A.S.H | d.a.s.h | own | main | Shield | [D.A.S.H](../systems/dash.md) |
 | A.T.L.A.S | a.t.l.a.s | own | main | Shield | [A.T.L.A.S](../systems/atlas.md) |
 | S.C.R.E.E.N | s.c.r.e.e.n | own | main | Shield | [S.C.R.E.E.N](../systems/screen.md) |

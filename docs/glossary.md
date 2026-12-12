@@ -1,6 +1,6 @@
 # Names and words
 
-_As of 2026-12-03._ Wizard names things like ships and crew. Dotted names are
+_As of 2026-12-12._ Wizard names things like ships and crew. Dotted names are
 spelled with dots (F.A.I.T.H), but repos lowercase them when cloned
 (`t.i.t.a.n`, `a.t.l.a.s`).
 
@@ -15,6 +15,7 @@ spelled with dots (F.A.I.T.H), but repos lowercase them when cloned
 | **T.I.T.A.N** | Timely Intelligence for Tasks, Answers, and Navigation | status board and help desk for friends and family. [page](../systems/titan.md) |
 | **A.U.T.O** | Autonomous Upkeep & Troubleshooting Officer | Wizard's own multi-machine auditor (named after WALL-E's autopilot). [page](../systems/auto.md) |
 | **B.M.O** | Button Mashing Operator | Godot game test lab. [page](../systems/bmo.md) |
+| **drawtoasset** | | drawing to rigged 3D model with Blender, rated with stars. [page](../systems/drawtoasset.md) |
 | **D.A.S.H** | Direct Agent System Hub | pocket ESP32 touchscreen + phone app; was "PocketAgent". [page](../systems/dash.md) |
 | **S.C.R.E.E.N** | System Control Readout for Engine, Environment and Navigation | in-dash truck touchscreen, DASH's brother. [page](../systems/screen.md) |
 | **A.T.L.A.S** | Adventure Tech: Link, Archive, Sync | the truck's homelab. A DASH mod too. [page](../systems/atlas.md) |

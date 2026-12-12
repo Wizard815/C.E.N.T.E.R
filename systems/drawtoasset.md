@@ -1,0 +1,47 @@
+# drawtoasset
+
+Turns Wizard's own drawings into rigged, coloured 3D models with headless
+Blender, shows dozens of versions at once, and learns Wizard's taste from
+star ratings to pick the next batch. For game assets (Steam), so it stays on
+the "no generative AI in shipped content" side.
+
+- **Repo:** [Wizard815/drawtoasset](https://github.com/Wizard815/drawtoasset) (Go + a Blender Python script)
+- **Runs on:** Unraid or any Docker host (planned), port 8160, one container, CPU only
+- **Status:** built and tested (Go tests, real Blender in Docker); not deployed, as of 2026-12-12
+
+## What it does
+
+- Blender makes every model with fixed algorithms: fill the outline, inflate
+  it, project the drawing on as colours (palette for blank line art), low
+  poly option, rig from the outline's centre lines with bone-heat weights.
+  About 1 s per model on the CPU.
+- A page to rate models 1 to 5 from the keyboard, lock settings, ask for
+  "more like this", and download GLB or .blend.
+- A Gaussian process learns from the stars only and picks the next batch's
+  settings. Ratings carry over to new drawings.
+- Optional: a tweak in words ("bigger head") becomes setting numbers through
+  an Argos model.
+
+## Talks to
+
+| Who | Why | How |
+|---|---|---|
+| [Argos](argos.md) (optional) | words to settings | `POST /v1/chat/completions`, model `drawtoasset-tweak`, `X-Argos-Priority: low`, `DTA_ARGOS_KEY` if needed |
+
+Nothing else calls it. It is not the ComfyUI stack: image-to-3D models there
+make AI content that needs Steam disclosure; drawtoasset doesn't use them.
+
+## Rules that matter
+
+- Never add a generative model (image-to-3D, AI texturing, AI rigging); the
+  learning parts only pick numbers.
+- Blender's GPU paths don't support the MI50 (gfx906), so it renders on the
+  CPU. Cap its CPUs so big batches don't slow the models.
+- `DTA_TOKEN` is the login; without it anyone on the LAN can use it.
+- Rigs are a flat skeleton in the drawing's plane: a start, not a final rig.
+
+## Where to read more
+
+[README](https://github.com/Wizard815/drawtoasset/blob/main/README.md),
+[Steam notes](https://github.com/Wizard815/drawtoasset/blob/main/docs/steam.md),
+[how it works](https://github.com/Wizard815/drawtoasset/blob/main/docs/how-it-works.md)

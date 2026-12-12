@@ -33,6 +33,7 @@ repo before trusting a row; a few are known clashes.
 | 8130 | T.I.T.A.N | titan-hands is on a private network |
 | 8140 | A.U.T.O hub | |
 | 8150 | DASH gateway | behind the reverse proxy with HTTPS |
+| 8160 | drawtoasset | CPU-only Blender inside |
 | 8188 | ComfyUI (pictures and 3D, behind Argos) | `comfyui` on `ai_net` |
 | 8190 | Coinpile | |
 | 8407 | Immich | |
