@@ -36,6 +36,7 @@ flowchart TB
   ha[Home Assistant]
   dash[D.A.S.H + phone app]
   atlas[A.T.L.A.S truckd]
+  fw[Sophos firewall]
 
   argos --> engines
   node -- heartbeat --> argos
@@ -48,6 +49,8 @@ flowchart TB
   hermes --> forge
   agents -- dial out --> auto
   auto -- push --> overseer
+  agents -- API + SNMP, read only --> fw
+  fw -- syslog --> auto
   dash --> faith & titan & atlas & orb & ha
   dash -- gadget ws --> hermes
   atlas -- sync --> overseer
@@ -115,6 +118,8 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | T.I.T.A.N → A.U.T.O hub | the owners' A.U.T.O tab: machines, looks, fixes, Yes/No | run gateway `/v1/runs`, `titan` key; `approve` scope for the Yes; owners only |
 | Hermes, scripts → A.U.T.O, T.I.T.A.N, Overseer | start, follow, stop runs | run gateway, one bearer key per caller ([run gateway](run-gateway.md)) |
 | fan-bridge → Argos | what each MI50 holds and for which app, loading and queued requests, to pace the fans (optional) | `GET /api/schedule/status`; key with scheduler access `read` |
+| A.U.T.O agent → Sophos firewall | link, services, licences, tunnels | XML API with a read-only user and pinned certificate, SNMP (v3 best); only `<Get>` |
+| Sophos firewall → A.U.T.O hub | logs: gateway, IPS/ATP, sign-ins, health | syslog UDP/TCP 5140, only from `AUTO_SYSLOG_FROM`; findings land on the watching machine |
 | A.U.T.O hub ↔ Hermes Studio | read, look, propose | `/mcp` with `AUTO_MCP_TOKEN`; proposals wait for Yes |
 | B.M.O ← agents | start a game test run | one shared MCP endpoint, `BMO_TOKEN` |
 
@@ -140,7 +145,7 @@ memories), T.I.T.A.N (events with pseudonyms), Immich (counts only), fan-bridge,
 Forgejo (PR diffs and reviews, opt-in), deep checks of Home Assistant, the
 house, Plex and the Hermes box (state and numbers).
 
-Push in: A.U.T.O (metrics, findings, timeline), Arbiter's Media Doctor,
+Push in: A.U.T.O (metrics, findings, timeline, Sophos firewall log counts and notable lines as `import:sophos`), Arbiter's Media Doctor,
 A.T.L.A.S trips, relays from other machines, and anything via `/api/ingest`.
 
 Never collected for training: money apps (Coinpile, Firefly, Plaid).

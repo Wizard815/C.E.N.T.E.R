@@ -11,6 +11,7 @@ repo before trusting a row; a few are known clashes.
 | 3015 | SwarmVault viewer (wiki graph trial) | bound to the LAN IP |
 | 3033 | Overseer's Grafana | profile `grafana` |
 | 3923 | Truck Share (copyparty) on Atlas | in the truck |
+| 5140 (UDP and TCP) | A.U.T.O hub syslog | Sophos firewall logs; only from listed addresses; off unless `AUTO_SYSLOG_ADDR` is set |
 | 8080 | Atlas truckd API and `/mcp` | in the truck; also over WireGuard |
 | 4321, 8383 | milaclone-mcp board, its MCP | |
 | 5000 | fan-bridge | |
