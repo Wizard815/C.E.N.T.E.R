@@ -32,6 +32,8 @@ flowchart LR
   hermes[Hermes or a script] -.->|own key| auto
   hermes -.->|own key| titan2[T.I.T.A.N]
   hermes -.->|own key| ov[Overseer]
+  radio[Radio Tower] -.->|radio key, read| titan2 & ov
+  radio -.->|radio key, read+run| auto
 ```
 
 ## Rules

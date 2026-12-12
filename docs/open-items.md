@@ -25,6 +25,7 @@ goes stale fast.
   and Windows service logs not done.
 - **Homebox and Immich in FAITH:** not tested against Wizard's real instances.
 - **Hermes Studio Unraid image:** tested on the upstream image, not the fork.
+- **Radio Tower:** tested against fakes only. Not deployed; no keys, hook, Mattermost channels or Argos name `radio` set up yet. T.I.T.A.N proposals from it, Overseer's pull collector, Orb and Atlas desks are not built.
 
 ## Overseer capture gaps
 

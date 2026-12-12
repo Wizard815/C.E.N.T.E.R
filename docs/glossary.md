@@ -20,6 +20,7 @@ spelled with dots (F.A.I.T.H), but repos lowercase them when cloned
 | **S.C.R.E.E.N** | System Control Readout for Engine, Environment and Navigation | in-dash truck touchscreen, DASH's brother. [page](../systems/screen.md) |
 | **A.T.L.A.S** | Adventure Tech: Link, Archive, Sync | the truck's homelab. A DASH mod too. [page](../systems/atlas.md) |
 | **C.E.N.T.E.R** | Central Engine for Networked Tools, Entries & Records | this wiki |
+| **Radio Tower** | | the house the assistants work in: rooms (kitchen, server room, office, basement) where FAITH, T.I.T.A.N, A.U.T.O and Overseer post and ask each other. [page](../systems/radio-tower.md) |
 | **Overseer** | | the homelab's memory and training-data store. [page](../systems/overseer.md) |
 | **Pondering Orb** ("the Orb") | | Wizard's personal command center. [page](../systems/orb.md) |
 | **the Golem** | | the Orb's built-in assistant |

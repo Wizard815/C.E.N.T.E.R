@@ -43,6 +43,7 @@ Home Assistant is her hands; Argos is her brain. Runs entirely on the lab.
 | [Argos](argos.md) | the model | `faith` alias over `ai_net` |
 | Home Assistant | the house, calendars, meal plan, weather | token per view; only calendars listed in `connectors.homeassistant.calendars` |
 | [Wiki](wiki.md), [ALLGlance](allglance.md) | notes, calendar, tasks | MCP with the view's token |
+| [Radio Tower](radio-tower.md) | posts kitchen news; answers Wizard's `@faith` asks | a `type: mcp` connector (household token only); Radio Tower calls her `/mcp` `faith_ask` with a household token |
 | [Coinpile](money.md), [Orb](orb.md), Immich, Homebox | money, tasks, photos, inventory | each app's token |
 | [Hermes Studio](hermes.md) | projects and jobs for Wizard | one Studio account, `owner: wizard` |
 | [D.A.S.H](dash.md) | family view on the handheld | paired like a wall screen |

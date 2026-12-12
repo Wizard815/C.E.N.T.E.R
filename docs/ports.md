@@ -36,6 +36,7 @@ repo before trusting a row; a few are known clashes.
 | 8150 | DASH gateway | behind the reverse proxy with HTTPS |
 | 8160 | drawtoasset | CPU-only Blender inside |
 | 8188 | ComfyUI (pictures and 3D, behind Argos) | `comfyui` on `ai_net` |
+| 8170 | Radio Tower | page, API, `/mcp`, `/hooks/titan` |
 | 8190 | Coinpile | |
 | 8407 | Immich | |
 | 8642, 8648 | Hermes API, Hermes Studio (Hermes box) | |
@@ -43,6 +44,7 @@ repo before trusting a row; a few are known clashes.
 | 8888 | Unmanic | Arbiter plugins upload here |
 | 9700–9799 | labs | stand-ins only |
 | 9940 | A.U.T.O demo | `go run ./demo` |
+| 9941 | Radio Tower demo | `go run ./demo` |
 | 9989 | legendkeepermcp | unconfirmed |
 
 Free-port rule of thumb: pick something not listed here, add it here in the

@@ -29,6 +29,7 @@ and across machines.
 | [Overseer](overseer.md) | metrics, findings, fixes, incidents | push only (`/api/ingest`, `/api/timeline`) |
 | Hermes Studio | read, look, propose | hub `/mcp`; proposals wait for Yes |
 | [T.I.T.A.N](titan.md) | the owners' A.U.T.O tab: machines, looks, fixes, the Yes | run gateway `/v1/runs` with the `titan` key (`AUTO_GATEWAY_KEY_TITAN`); `approve` scope lets an owner answer there |
+| [Radio Tower](radio-tower.md) | open problems every 5 minutes, `@auto` answers, fix proposals | run gateway key `radio` (read, run; never approve) |
 | Hermes or a script | the same ops | run gateway, its own key ([run gateway](../docs/run-gateway.md)) |
 | Docker on Unraid | container health and restarts | through a socket proxy, never the raw socket |
 | Sophos firewall (any SFOS, Home edition included) | link, services, licences, tunnels; gateway, IPS/ATP, sign-in and health logs | an agent reads the XML API (read-only user, pinned certificate) and SNMP; the hub takes syslog on port 5140 from listed addresses only. Look-only: no fix ever targets the firewall |

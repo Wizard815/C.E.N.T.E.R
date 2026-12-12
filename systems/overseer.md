@@ -34,6 +34,7 @@ model on how this house works.
 |---|---|---|
 | [Argos](argos.md) | captures, metrics, callers, scheduler status (`/api/schedule/status`, a record on each change); the embedder (daily runs send `X-Argos-Priority: low`) | pull; `/v1`; key with scheduler access `read` |
 | every collected app | its data | read-only tokens from the vault |
+| [Radio Tower](radio-tower.md) | every post (`import:radio`); `@overseer` lookups | Radio Tower pushes to `/api/ingest`; run gateway key `radio` (read: `search`) |
 | Home Assistant, Plex, Hermes box | deep checks (Checkmk style, the same code as T.I.T.A.N): state and numbers every minute into telemetry, a record when a state changes | `HA_TOKEN`, `PLEX_TOKEN`, optional `HERMES_API_KEY`; GETs only |
 | [A.U.T.O](auto.md), [A.T.L.A.S](atlas.md), [Arbiter](arbiter.md) | pushes | ingest tokens |
 | Hermes or a script | status, readiness, search, catch-up embed | run gateway, `OVERSEER_GATEWAY_KEY_<CALLER>`; search and embed run as a `lookup` caller ([run gateway](../docs/run-gateway.md)) |

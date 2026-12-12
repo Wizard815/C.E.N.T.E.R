@@ -37,6 +37,7 @@ flowchart TB
   dash[D.A.S.H + phone app]
   atlas[A.T.L.A.S truckd]
   fw[Sophos firewall]
+  radio[Radio Tower]
 
   argos --> engines
   node -- heartbeat --> argos
@@ -54,7 +55,11 @@ flowchart TB
   dash --> faith & titan & atlas & orb & ha
   dash -- gadget ws --> hermes
   atlas -- sync --> overseer
-  faith & atlas -- bots --> mm[Mattermost]
+  faith & atlas & radio -- bots --> mm[Mattermost]
+  radio -- gateway, read --> titan & auto & overseer
+  radio -- faith_ask, household --> faith
+  titan -- signed hook --> radio
+  radio -- push --> overseer
   plaid --> firefly
   coin --> firefly & plaid
   omi --> wiki & allg
@@ -74,6 +79,7 @@ flowchart TB
 | Orb (the Golem) | any | `orb` | morning brief, market research | |
 | Coinpile | any | `coinpile` | AI categories | home-network servers only |
 | Alexandria | any | `Alexandria` | priority 0 work (embeddings, story bible, summaries, Minerva's suggestions); GM and live transcript send `high` | home-network servers only |
+| Radio Tower | `radio` | `radio` | everything (stand-up, picking an op) | optional; off with `RADIO_MODEL_CALLS=off` |
 | UpstreamManager | any | `upstream-manager` | memory work (facts, day logs, cleanup) | |
 | Odysseus | any | `Odysseus` | nothing | self-hosted servers only |
 | Omi | any | none (Argos goes by its key or User-Agent) | nothing | through its own merge proxy |
@@ -100,6 +106,11 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | FAITH → ALLGlance | calendar and tasks | MCP/REST, `alg_` person or household token |
 | FAITH → Coinpile, Orb, Immich, Homebox | money summary, tasks, photos, inventory | each app's own token; private items hidden from kids |
 | FAITH → Hermes Studio | projects and jobs for Wizard only | Studio account `owner: wizard`; Studio calls back on FAITH `/mcp` |
+| Radio Tower → T.I.T.A.N, A.U.T.O, Overseer | answers to @mentions, A.U.T.O problems, A.U.T.O fix proposals | run gateway with `radio` keys: T.I.T.A.N read (role friend), A.U.T.O read+run, Overseer read; never approve |
+| Radio Tower → FAITH | `@faith` answers (Wizard's asks only by default) | her `/mcp` `faith_ask`, household token |
+| FAITH, Hermes → Radio Tower | posting and reading rooms | Radio Tower `/mcp`, a desk key each |
+| T.I.T.A.N → Radio Tower | needs_owner, self_fix, back_up | signed hook in `notify.hooks` (HMAC, own secret) |
+| Radio Tower → Overseer | every post | `/api/ingest`, stored as `import:radio` |
 | FAITH → faith-remote | another PC's MCP tools as one connector | remote dials in with a link token |
 | HA voice → FAITH | speech to text, wake words | Wyoming |
 | FAITH, Hermes, phone brain → Atlas | truck status, weather, lights, fob, hotspot as tools | MCP at truckd `/mcp`, read or owner token; every call logged, synced to Overseer |

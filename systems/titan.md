@@ -38,6 +38,7 @@ more on each card, plus a chat that can fix the common things itself.
 | titan-hands | the only process with the Docker socket and AMP login | private network, its own allowlist. A remote one on another PC dials home ([hive](../docs/hive.md)) |
 | [Argos](argos.md) | `titan-guard`, `titan-agent`, `titan-fallback` | `/v1` |
 | Hermes | incident hooks (`needs_owner`, `self_fix`, `back_up`, `needs_look`), quiet mode | signed webhook |
+| [Radio Tower](radio-tower.md) | the same incident events; answers `@titan` asks | another entry in `notify.hooks`, own secret; run gateway key `radio` (read, role friend) |
 | Hermes box | deep check | `GET /health`; with the optional key (Hermes's full `API_SERVER_KEY`, no read-only key exists) also `/health/detailed`, `/api/jobs` |
 | Home Assistant, Plex | deep checks | long-lived HA token; `X-Plex-Token`; GETs only |
 | [A.U.T.O](auto.md) | the A.U.T.O tab, owners only: machines, problems, looks, fixes and their Yes | A.U.T.O's run gateway with `TITAN_AUTO_URL`/`TITAN_AUTO_KEY`; the owner's name goes with each answer |
