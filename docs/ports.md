@@ -1,6 +1,6 @@
 # Ports
 
-_As of 2026-12-06._ Default host ports from each repo's compose or docs.
+_As of 2026-12-12._ Default host ports from each repo's compose or docs.
 Inside `ai_net`, apps use the container name (`http://argos:8080`). Check the
 repo before trusting a row; a few are known clashes.
 
@@ -33,6 +33,7 @@ repo before trusting a row; a few are known clashes.
 | 8130 | T.I.T.A.N | titan-hands is on a private network |
 | 8140 | A.U.T.O hub | |
 | 8150 | DASH gateway | behind the reverse proxy with HTTPS |
+| 8188 | ComfyUI (pictures and 3D, behind Argos) | `comfyui` on `ai_net` |
 | 8190 | Coinpile | |
 | 8407 | Immich | |
 | 8642, 8648 | Hermes API, Hermes Studio (Hermes box) | |

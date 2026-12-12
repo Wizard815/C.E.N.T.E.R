@@ -1,6 +1,6 @@
 # Who talks to whom
 
-_As of 2026-12-03._ Each row is one connection: who starts it, who answers,
+_As of 2026-12-12._ Each row is one connection: who starts it, who answers,
 what for, and how it's authenticated. There's no single sign-on: every app has
 its own tokens and logins.
 
@@ -74,6 +74,8 @@ flowchart TB
 | UpstreamManager | any | `upstream-manager` | memory work (facts, day logs, cleanup) | |
 | Odysseus | any | `Odysseus` | nothing | self-hosted servers only |
 | Omi | any | none (Argos goes by its key or User-Agent) | nothing | through its own merge proxy |
+| Hermes image tool (`image_gen` plugin `openai`) | `img-pixel`, `img-sdxl`, ... | as Hermes | nothing | set `image_gen.openai.base_url` to Argos `/v1`; pictures come from ComfyUI |
+| Any app, 3D | `mesh-dnd`, `mesh-image`, ... | its own | nothing | `/v1/meshes/generations`, answers a GLB; Argos runs it on ComfyUI through `argos-comfy` |
 
 How Argos uses these headers: `low` never makes Argos unload another app's
 model; the call waits for room. `high` only counts from a key with scheduler
