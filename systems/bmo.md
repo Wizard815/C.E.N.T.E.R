@@ -22,7 +22,7 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
 | Who | Why | How |
 |---|---|---|
 | agents | start and drive runs | `/mcp`, `BMO_TOKEN` |
-| [Workshop](workshop.md) | the run containers: one workspace per run, queue, limits, history | `/api` as caller `bmo` (`BMO_WORKSHOP_KEY` = `WORKSHOP_KEY_BMO`); runner API and noVNC through Workshop's port proxy |
+| [Workshop](workshop.md) | the run containers: one workspace per run, queue, limits, history | `/api` as caller `bmo` (`BMO_WORKSHOP_KEY` = `WORKSHOP_KEY_BMO`); runner API and noVNC through Workshop's port proxy (an exec relay, so runs have network off) |
 | [Overseer](overseer.md) | run history | `BMO_READ_TOKEN`, `/api/runs` (collector not built) |
 | [Forgejo](forge.md) | CI smoke tests | `scripts/ci-smoke.sh` |
 

@@ -32,7 +32,7 @@ the files in `/work/out`. It also keeps a searchable history.
 | Who | Why | How |
 |---|---|---|
 | Apps (T.I.T.A.N, A.U.T.O, FAITH, Studio, benchboard ...) | start jobs and workspaces | `/api`, `/mcp` or the run gateway `/v1`, each with its own key `WORKSHOP_KEY_<NAME>` and limits `WORKSHOP_LIMITS_<NAME>` |
-| [B.M.O](bmo.md) | its Godot test runs: one workspace per run with `ports` (runner API, noVNC) | `/api` as caller `bmo`, limits with `ports=on`; B.M.O reaches the ports at `/api/runs/<id>/port/<port>/` with its key |
+| [B.M.O](bmo.md) | its Godot test runs: one workspace per run with `ports` (runner API, noVNC) | `/api` as caller `bmo`, limits with `ports=on,network=off`; B.M.O reaches the ports at `/api/runs/<id>/port/<port>/` with its key. Workshop gets there through an exec relay inside the run, so B.M.O runs have no network at all |
 | [Forgejo](forge.md) | run jobs on the existing runners | Forgejo API (dispatch `workshop-run.yml`), `FORGE_TOKEN`; the runner fetches files and posts back over a one-off job link |
 | [Overseer](overseer.md) | history and stats | read key `WORKSHOP_READ_TOKEN`: listings, `/api/history`, `/api/stats`; never logs |
 | [Argos](argos.md) | owns the MI50s | Workshop gets no MI50 unless Wizard says so (docs/gpu.md) |
