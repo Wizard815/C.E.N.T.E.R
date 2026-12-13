@@ -18,6 +18,10 @@ the files in `/work/out`. It also keeps a searchable history.
   has a total CPU and memory budget and waits while the machine is busy.
   `forge` sends the job to the existing Forgejo runners by their labels
   (`ubuntu-latest`, `gpu`) and makes no new runners.
+- **Nodes:** other PCs in the [hive](../docs/hive.md) run `workshop-node`
+  (the same image in node mode). They dial out to Workshop and take runs
+  when they have the most room or the GPU a run needs (`node: auto`, `here`
+  or a PC's name). Limits, history and schedules stay on the main Workshop.
 - **Worker sizes.** A request that leaves out CPUs, memory or GPU gets the
   CPU worker. If it looks like it needs a GPU (cuda, rocm, `-ngl` ...), it
   gets the GPU worker. A CPU job that fails with a GPU error is tried once
@@ -35,6 +39,7 @@ the files in `/work/out`. It also keeps a searchable history.
 | [B.M.O](bmo.md) | its Godot test runs: one workspace per run with `ports` (runner API, noVNC) | `/api` as caller `bmo`, limits with `ports=on,network=off`; B.M.O reaches the ports at `/api/runs/<id>/port/<port>/` with its key. Workshop gets there through an exec relay inside the run, so B.M.O runs have no network at all |
 | [Forgejo](forge.md) | run jobs on the existing runners | Forgejo API (dispatch `workshop-run.yml`), `FORGE_TOKEN`; the runner fetches files and posts back over a one-off job link |
 | [Overseer](overseer.md) | history and stats | read key `WORKSHOP_READ_TOKEN`: listings, `/api/history`, `/api/stats`; never logs |
+| workshop-node (hive children) | run jobs and workspaces on another PC | the node dials out: long poll `/node/sync`, its own key `WORKSHOP_NODEKEY_<NAME>`; nothing listens on the node |
 | [Argos](argos.md) | owns the MI50s | Workshop gets no MI50 unless Wizard says so (docs/gpu.md) |
 
 Built callers: Hermes Studio (sandboxes on Workshop, network off unless a
@@ -59,4 +64,4 @@ says when each app may turn it on.
 ## Where to read more
 
 - [README](https://github.com/Wizard815/workshop/blob/main/README.md)
-- [API](https://github.com/Wizard815/workshop/blob/main/docs/api.md), [config](https://github.com/Wizard815/workshop/blob/main/docs/config.md), [GPUs and worker sizes](https://github.com/Wizard815/workshop/blob/main/docs/gpu.md), [Forgejo](https://github.com/Wizard815/workshop/blob/main/docs/forgejo.md), [limits per app](https://github.com/Wizard815/workshop/blob/main/docs/apps.md)
+- [API](https://github.com/Wizard815/workshop/blob/main/docs/api.md), [config](https://github.com/Wizard815/workshop/blob/main/docs/config.md), [GPUs and worker sizes](https://github.com/Wizard815/workshop/blob/main/docs/gpu.md), [Forgejo](https://github.com/Wizard815/workshop/blob/main/docs/forgejo.md), [nodes](https://github.com/Wizard815/workshop/blob/main/docs/nodes.md), [limits per app](https://github.com/Wizard815/workshop/blob/main/docs/apps.md)

@@ -64,6 +64,7 @@ flowchart TB
   radio -- stand-ups --> wiki
   orb -- stand-ups --> radio
   shop -- dispatch --> forge
+  wnode[workshop-node on a hive child] -- long poll --> shop
   overseer -. read key .-> shop
   plaid --> firefly
   coin --> firefly & plaid

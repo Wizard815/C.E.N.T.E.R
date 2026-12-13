@@ -1,11 +1,11 @@
 # Join the hive: adding another computer
 
-_As of 2026-12-04._ FAITH is the bee, so the lab is the **hive**. The Unraid
+_As of 2026-12-13._ FAITH is the bee, so the lab is the **hive**. The Unraid
 server is the main hive. Any other computer (a second PC with a GPU, the
 Hermes box, an office PC with a printer) joins as a **child**: it runs a
 small connector for each app it helps, and that connector **calls home**.
 
-One pattern, five apps:
+One pattern, six apps:
 
 - The child **dials out** to the main app. Nothing on the child needs an open
   port (Argos's model port is the one exception).
@@ -25,6 +25,7 @@ flowchart LR
     faith[F.A.I.T.H]
     titan[T.I.T.A.N]
     auto[A.U.T.O hub]
+    shop[Workshop]
   end
   subgraph pc2[Child: pc2]
     node[argos-node + llama.cpp]
@@ -32,6 +33,7 @@ flowchart LR
     remote[faith-remote + its MCP servers]
     hands[titan-hands, remote]
     agent[auto-agent]
+    wnode[workshop-node]
   end
   node -- heartbeat every 5 s --> argos
   argos -- model traffic, port 8089 --> node
@@ -39,6 +41,7 @@ flowchart LR
   remote -- long poll for tool calls --> faith
   hands -- long poll for jobs --> titan
   agent -- reports, jobs --> auto
+  wnode -- long poll for runs, logs, /work/out --> shop
 ```
 
 ## Pick a name first
@@ -57,9 +60,10 @@ when it joins.
 | **Overseer** | Overseer in relay mode (no database, no port) | its Docker, Hermes folder or second Argos, sent home; read-only "looks" at containers and logs | `overseer token add pc2 relay` | [Overseer: relays](https://github.com/Wizard815/overseer/blob/main/docs/relay.md) (private repo) |
 | **F.A.I.T.H** | `faith-remote` with that PC's MCP servers | its tools (printer, scans, a local app) as one more FAITH connector | `FAITH_REMOTE_LINK_PC2` (link) + per-view tokens `PC2_TOKEN_<ID>` | [FAITH: remote](https://github.com/Wizard815/F.A.I.T.H/blob/main/docs/remote.md) |
 | **T.I.T.A.N** | a remote `titan-hands` | named fixes on that PC's containers | `hands.remotes` entry with `TITAN_HANDS_PC2_TOKEN` | [T.I.T.A.N: another PC](https://github.com/Wizard815/T.I.T.A.N/blob/main/docs/connect.md#5-another-pc) |
+| **Workshop** | `workshop-node` (the Workshop image in node mode, its own rootless Docker) | its CPUs, RAM and GPUs for throwaway jobs and workspaces; runs go where there's most room, or to the PC a request names | `WORKSHOP_NODEKEY_PC2` on the hub, the same key as `WORKSHOP_NODE_KEY` on the PC | [Workshop: nodes](https://github.com/Wizard815/workshop/blob/main/docs/nodes.md) |
 | **A.U.T.O** | `auto-agent` | health checks, a daily benchmark, fixes from its own list | one-day join code from the hub's **Add a machine** page | [A.U.T.O: agents](https://github.com/Wizard815/A.U.T.O/blob/main/docs/agents.md) |
 
-You don't need all five. A GPU box needs Argos (and Overseer and A.U.T.O to
+You don't need all six. A GPU box needs Argos (and Overseer and A.U.T.O to
 watch it). A PC with a printer needs faith-remote.
 
 ## Add a second computer, step by step
@@ -83,7 +87,12 @@ watch it). A PC with a printer needs faith-remote.
    on titan, run `deploy/remote-hands` on the PC with `TITAN_HOME`, the same
    token and `TITAN_HANDS_CONTAINERS`, then give that PC's services
    `host: pc2`. `GET /api/owner/hands` shows whether it's online.
-7. Update C.E.N.T.E.R: the machine table, [ports](ports.md) and
+7. **Workshop**, if the PC should take test jobs: set
+   `WORKSHOP_NODEKEY_PC2` on the hub, run `deploy/node` on the PC with
+   `WORKSHOP_HUB_URL`, `WORKSHOP_NODE_NAME=pc2` and the same key, and say
+   how much it lends (`WORKSHOP_TOTAL_CPUS`, `WORKSHOP_TOTAL_MEMORY_MB`).
+   It shows under the budget bar on Workshop's page and in `GET /api/nodes`.
+8. Update C.E.N.T.E.R: the machine table, [ports](ports.md) and
    [connections](connections.md).
 
 ## Rules that hold on every child
@@ -108,7 +117,7 @@ watch it). A PC with a printer needs faith-remote.
 - **It shows up but isn't used:** Argos needs the model's machine list to
   name the node and the node to have the `.gguf` file; FAITH needs a token
   for that person and the tool on both lists.
-- **It drops off:** Argos waits 20 s, FAITH and T.I.T.A.N 45 s, an Overseer look 90 s.
+- **It drops off:** Argos waits 20 s, FAITH, T.I.T.A.N and Workshop 45 s, an Overseer look 90 s.
   An Overseer relay keeps a spool while home is down and loses nothing.
   Argos stops models on a node that went quiet, so their next request runs
   on the next machine in their list; a lost node doesn't count as the model
