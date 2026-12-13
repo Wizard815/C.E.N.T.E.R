@@ -2,12 +2,13 @@
 
 Turns Wizard's own drawings into rigged, coloured 3D models with headless
 Blender, shows dozens of versions at once, and learns Wizard's taste from
-star ratings to pick the next batch. For game assets (Steam), so it stays on
-the "no generative AI in shipped content" side.
+star ratings to pick the next batch. An Argos add-on, next to the ComfyUI
+Images page. For game assets (Steam), so it stays on the "no generative AI
+in shipped content" side.
 
 - **Repo:** [Wizard815/drawtoasset](https://github.com/Wizard815/drawtoasset) (Go + a Blender Python script)
 - **Runs on:** Unraid or any Docker host (planned), port 8160, one container, CPU only
-- **Status:** built and tested (Go tests, real Blender in Docker); not deployed, as of 2026-12-12
+- **Status:** built and tested (Go tests, real Blender in Docker); not deployed, as of 2026-12-13
 
 ## What it does
 
@@ -19,14 +20,16 @@ the "no generative AI in shipped content" side.
   "more like this", and download GLB or .blend.
 - A Gaussian process learns from the stars only and picks the next batch's
   settings. Ratings carry over to new drawings.
-- Optional: a tweak in words ("bigger head") becomes setting numbers through
-  an Argos model.
+- With Argos set (`DTA_ARGOS_URL`), a tweak in words ("bigger head") becomes
+  setting numbers through the Argos Assistant's chat model. It follows
+  whatever model is picked under Settings -> Assistant. No embeddings.
 
 ## Talks to
 
 | Who | Why | How |
 |---|---|---|
-| [Argos](argos.md) (optional) | words to settings | `POST /v1/chat/completions`, model `drawtoasset-tweak`, `X-Argos-Priority: low`, `DTA_ARGOS_KEY` if needed |
+| [Argos](argos.md) (optional) | which model the Assistant uses | `GET /api/assistant/status` (`models.chat`, must be an engine model), API key with scheduler access read |
+| [Argos](argos.md) (optional) | words to settings | `POST /v1/chat/completions` with that model (or `DTA_ARGOS_MODEL`), `X-Argos-Priority: low`, `DTA_ARGOS_KEY` if needed |
 
 Nothing else calls it. It is not the ComfyUI stack: image-to-3D models there
 make AI content that needs Steam disclosure; drawtoasset doesn't use them.
