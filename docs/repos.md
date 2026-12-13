@@ -14,7 +14,7 @@ wrote it; "fork" means it tracks someone else's project.
 | radio-tower | radio-tower | own | main | Shield | [Radio Tower](../systems/radio-tower.md) |
 | B.M.O | b.m.o | own | main | Shield | [B.M.O](../systems/bmo.md) |
 | workshop | workshop | own | main | Shield | [Workshop](../systems/workshop.md) |
-| drawtoasset | drawtoasset | own | main | Shield (Blender is GPL, downloaded into the image) | [drawtoasset](../systems/drawtoasset.md) |
+| drawtoasset | drawtoasset | own | retired 2026-12-13 | moved into Argos (internal/draw) | [drawtoasset](../systems/drawtoasset.md) |
 | D.A.S.H | d.a.s.h | own | main | Shield | [D.A.S.H](../systems/dash.md) |
 | A.T.L.A.S | a.t.l.a.s | own | main | Shield | [A.T.L.A.S](../systems/atlas.md) |
 | S.C.R.E.E.N | s.c.r.e.e.n | own | main | Shield | [S.C.R.E.E.N](../systems/screen.md) |

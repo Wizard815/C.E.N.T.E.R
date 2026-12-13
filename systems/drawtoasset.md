@@ -1,51 +1,45 @@
-# drawtoasset
+# drawtoasset (Argos Images: From a drawing)
 
 Turns Wizard's own drawings into rigged, coloured 3D models with headless
 Blender, shows dozens of versions at once, and learns Wizard's taste from
-star ratings to pick the next batch. An Argos add-on, next to the ComfyUI
-Images page. For game assets (Steam), so it stays on the "no generative AI
-in shipped content" side.
+star ratings to pick the next batch. Since 2026-12-13 it is part of Argos:
+the **From a drawing** panel on the Images page. For game assets (Steam), so
+it stays on the "no generative AI in shipped content" side.
 
-- **Repo:** [Wizard815/drawtoasset](https://github.com/Wizard815/drawtoasset) (Go + a Blender Python script)
-- **Runs on:** Unraid or any Docker host (planned), port 8160, one container, CPU only
-- **Status:** built and tested (Go tests, real Blender in Docker); not deployed, as of 2026-12-13
+- **Repo:** inside [Wizard815/Argos](https://github.com/Wizard815/Argos) (`internal/draw/`). The old Wizard815/drawtoasset repo is retired.
+- **Runs on:** the Argos engine (`/api/draw/*`, Argos login and keys). Blender 4.5.17 is an Engines → Others add-on in `/data/runners/blender`, or a separate `argos-blender` container (`docker/blender`, `ARGOS_BLENDER_TOKEN`). CPU only.
+- **Status:** built and tested in the cloud (Go tests, a real Blender batch); not on the real Argos yet, as of 2026-12-13
 
 ## What it does
 
 - Blender makes every model with fixed algorithms: fill the outline, inflate
-  it, project the drawing on as colours (palette for blank line art), low
-  poly option, rig from the outline's centre lines with bone-heat weights.
-  About 1 s per model on the CPU.
-- A page to rate models 1 to 5 from the keyboard, lock settings, ask for
-  "more like this", and download GLB or .blend.
+  each drawn part, project the drawing on as colours (palette for blank line
+  art), low poly option, rig from the outline's centre lines with bone-heat
+  weights. About 1 s per model on the CPU.
+- Rate models 1 to 5, lock settings, "more like this", set settings by hand,
+  pick any batch, select and delete (stars kept).
 - A Gaussian process learns from the stars only and picks the next batch's
   settings. Ratings carry over to new drawings.
-- With Argos set (`DTA_ARGOS_URL`), a tweak in words ("bigger head") becomes
-  setting numbers through the Argos Assistant's chat model. It follows
-  whatever model is picked under Settings -> Assistant. No embeddings.
+- A tweak in words ("bigger head") becomes setting numbers through the Argos
+  model `assistant` (the Assistant's chat model).
+- **Keep** copies a model into the Images gallery with `made_by: blender`.
+  Only this path sets it. ComfyUI results are always `ai`.
 
 ## Talks to
 
 | Who | Why | How |
 |---|---|---|
-| [Argos](argos.md) (optional) | words to settings | `POST /v1/chat/completions`, model `assistant` (Argos swaps in the Assistant's chat model; older Argos: read `GET /api/assistant/status`), `X-Argos-Priority: low`, `DTA_ARGOS_KEY` with scheduler access read |
-| [Argos](argos.md) (optional) | step 2: 3D from a picture | `POST /api/images/upload` (`from: drawtoasset`), then the browser opens `#images?pic=<id>&kind=mesh-image`. One way: Argos never calls back. The result is AI 3D (Steam disclosure) |
-| Argos sidebar | link + health dot | Argos Settings → Add-ons polls `GET /api/me` (401 counts as up) |
-
-Nothing else calls it, and nothing comes back from Argos. It is not the ComfyUI stack: image-to-3D models there
-make AI content that needs Steam disclosure; drawtoasset doesn't use them.
+| Argos Images | gallery, Steam-safe badge | Keep (`POST /api/draw/projects/{id}/variants/{vid}/keep`) |
+| Argos Images 3D figure (ComfyUI) | optional step 2 | picture into Your pictures; the result is AI 3D and needs Steam disclosure. One way: nothing comes back into From a drawing |
+| Argos `/v1` | words to settings | model `assistant`, `X-Argos-Priority: low` |
 
 ## Rules that matter
 
-- Never add a generative model (image-to-3D, AI texturing, AI rigging); the
-  learning parts only pick numbers.
-- Blender's GPU paths don't support the MI50 (gfx906), so it renders on the
-  CPU. Cap its CPUs so big batches don't slow the models.
-- `DTA_TOKEN` is the login; without it anyone on the LAN can use it.
-- Rigs are a flat skeleton in the drawing's plane: a start, not a final rig.
+- Blender makes everything that ships. Never add image-to-3D, AI texturing
+  or AI rigging to this panel. Learning parts only pick numbers.
+- The handoff to 3D figure is one way. Results are labelled "No AI · Blender"
+  or "AI · disclose on Steam".
 
 ## Where to read more
 
-[README](https://github.com/Wizard815/drawtoasset/blob/main/README.md),
-[Steam notes](https://github.com/Wizard815/drawtoasset/blob/main/docs/steam.md),
-[how it works](https://github.com/Wizard815/drawtoasset/blob/main/docs/how-it-works.md)
+- Argos `internal/draw/` and the Images guide in Argos `docs/kb/`.
