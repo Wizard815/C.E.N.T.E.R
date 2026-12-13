@@ -8,7 +8,7 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
 
 - **Repo:** [Wizard815/B.M.O](https://github.com/Wizard815/B.M.O) (Go)
 - **Runs on:** Unraid, port 8070, one small container (the lab). Test runs live in [Workshop](workshop.md); standalone it can still keep its own rootless Docker
-- **Status:** built; runs on Workshop tried end to end on cloud Docker (game, FPS, screenshots, live view); Unraid deploy untested, GPU runs on hold, as of 2026-12-13
+- **Status:** built; runs on Workshop tried end to end on cloud Docker (game, FPS, screenshots, live view); Unraid deploy untested, GPU runs on hold, as of 2026-12-13 (playtests and vision on PR 2)
 
 ## What it does
 
@@ -16,6 +16,12 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
   an FPS cap, to see how a game copes on weak machines.
 - Records every step, log, frame rate, CPU and memory.
 - Shares the server politely: capped as a group, waits while Unraid is busy.
+- Playtests that write feedback like a tester ("cramped here", "this button
+  does nothing", "health math is off"): button masher, to-do lists, advanced
+  checks, presets, the game's own `bmo/tests`, replay tests, and a model that
+  plays by sight (Lumine2 through Argos, in lockstep: the game pauses while
+  the model looks). On [PR 2](https://github.com/Wizard815/B.M.O/pull/2), not
+  merged yet (2026-12-13).
 
 ## Talks to
 
@@ -23,6 +29,7 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
 |---|---|---|
 | agents | start and drive runs | `/mcp`, `BMO_TOKEN` |
 | [Workshop](workshop.md) | the run containers: one workspace per run, queue, limits, history | `/api` as caller `bmo` (`BMO_WORKSHOP_KEY` = `WORKSHOP_KEY_BMO`); runner API and noVNC through Workshop's port proxy (an exec relay, so runs have network off) |
+| [Argos](argos.md) | the vision playtest's model (Lumine2 GGUF on an MI50); only model calls B.M.O makes, off unless set (PR 2) | OpenAI `/v1/chat/completions`, `BMO_VISION_URL` + `BMO_VISION_KEY`, `X-Argos-Priority: low` |
 | [Overseer](overseer.md) | run history | `BMO_READ_TOKEN`, `/api/runs` (collector not built) |
 | [Forgejo](forge.md) | CI smoke tests | `scripts/ci-smoke.sh` |
 

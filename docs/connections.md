@@ -141,6 +141,7 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | Sophos firewall → A.U.T.O hub | logs: gateway, IPS/ATP, sign-ins, health | syslog UDP/TCP 5140, only from `AUTO_SYSLOG_FROM`; findings land on the watching machine |
 | A.U.T.O hub ↔ Hermes Studio | read, look, propose | `/mcp` with `AUTO_MCP_TOKEN`; proposals wait for Yes |
 | B.M.O ← agents | start a game test run | one shared MCP endpoint, `BMO_TOKEN` |
+| B.M.O → Argos | vision playtest: a game-playing model (Lumine2) looks at frames and sends keys (PR 2, off unless set) | `/v1/chat/completions`, `BMO_VISION_KEY`, low priority |
 | B.M.O → Workshop | run containers for Godot tests, runner and live view through the port proxy | `/api` as caller `bmo`, `WORKSHOP_KEY_BMO` |
 | L.A.B (Live Argos Board) → Argos | runs speed chats, checklists and llama-bench on each PC, reads GPUs | HTTP, Argos key from an env var named in `benchboard.yaml` |
 | L.A.B → Workshop | shows and steers the queue on its `/workshop` page | `/api`, `WORKSHOP_KEY` |
