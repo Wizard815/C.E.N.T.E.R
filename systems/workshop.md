@@ -46,6 +46,9 @@ collector.
 - Never the host's Docker socket and never host folders. Files are copied in.
 - Each app sees only its own runs. Keys are stored as hashes. Listings carry no logs.
 - Runs drop capabilities and get `no-new-privileges` plus CPU, memory, pids and shm limits.
+- Runs have no network by default (2026-12-13). A request turns it on with
+  `network: true`, only if the caller's limits say `network=on`. Packages and
+  Forgejo-runner jobs need it.
 - Turning `network` on reaches the LAN today: there's no egress filter yet.
 - `internal/gateway` stays identical with A.U.T.O, T.I.T.A.N and Overseer.
 
