@@ -37,6 +37,7 @@ spelled with dots (F.A.I.T.H), but repos lowercase them when cloned
 | **Forgejo** / "the forge" | | private Git server on Unraid. [page](../systems/forge.md) |
 | **forgebot-1 / forgebot-2** | | Forgejo runners: `ubuntu-latest` and `gpu` |
 | **labs** | | stand-in homelab to test FAITH + T.I.T.A.N + Overseer together. [page](../systems/labs.md) |
+| **L.A.B** | Live Argos Board | the live benchmark and demo board for the Argos PCs, from labs; once called benchboard (its container and env vars keep that name). [page](../systems/labs.md#lab-live-argos-board) |
 
 ## Truck hardware
 

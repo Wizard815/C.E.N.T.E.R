@@ -1,6 +1,6 @@
 # Ports
 
-_As of 2026-12-12._ Default host ports from each repo's compose or docs.
+_As of 2026-12-13._ Default host ports from each repo's compose or docs.
 Inside `ai_net`, apps use the container name (`http://argos:8080`). Check the
 repo before trusting a row; a few are known clashes.
 
@@ -44,6 +44,7 @@ repo before trusting a row; a few are known clashes.
 | 8765 | Hermes gadget WebSocket (for D.A.S.H) | `/gadget`. Also the default for mcp-kanka: don't run both on one host |
 | 8888 | Unmanic | Arbiter plugins upload here |
 | 9700–9799 | labs | stand-ins only |
+| 9740 | L.A.B (Live Argos Board, container `benchboard`) | the one labs app deployed on Unraid; page, `/tv`, `/workshop` |
 | 9940 | A.U.T.O demo | `go run ./demo` |
 | 9941 | Radio Tower demo | `go run ./demo` |
 | 9989 | legendkeepermcp | unconfirmed |
