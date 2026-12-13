@@ -36,6 +36,11 @@ Home Assistant is her hands; Argos is her brain. Runs entirely on the lab.
 - Family projects (PR #1): a background project per person plus Family and
   Parents, with handoffs between them.
 
+She reads [house tags](../docs/tags.md) in what people say: the model gets
+a `Tags:` line with `{6:30pm}` worked out to a full time and Home Assistant's
+areas as places. `tags:` in config (or `FAITH_TAG_APPS`, `FAITH_TAG_PLACES`)
+adds names.
+
 ## Talks to
 
 | Who | Why | How |

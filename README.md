@@ -25,6 +25,7 @@ It's written for two readers:
 | [House rules](docs/rules.md) | before you change any app |
 | [Join the hive](docs/hive.md) | adding a second computer: the child connectors for Argos, Overseer, FAITH, T.I.T.A.N and A.U.T.O |
 | [Run gateway](docs/run-gateway.md) | one app or script starting work in A.U.T.O, T.I.T.A.N or Overseer |
+| [House tags](docs/tags.md) | writing or reading [[plex]], #kitchen, {6:30pm} or "dinner" in any app |
 | [Mods and plugins](docs/mods.md) | DASH mods, Atlas mods, Hermes plugins and skills, Alexandria house rules |
 | [Every repo](docs/repos.md) | which repo, which branch, fork or own, license |
 | [Open items](docs/open-items.md) | what isn't built or tested yet |
