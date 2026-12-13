@@ -38,6 +38,7 @@ repo before trusting a row; a few are known clashes.
 | 8170 | Radio Tower | page, API, `/mcp`, `/hooks/titan` |
 | 8175 | Workshop | page, `/api`, `/mcp`, `/v1` run gateway; runners call back on `/job/` |
 | 8190 | Coinpile | |
+| 8196 | argos-train (LoRA training, behind Argos) | `argos-train` on `ai_net`, no LAN port |
 | 8407 | Immich | |
 | 8642, 8648 | Hermes API, Hermes Studio (Hermes box) | |
 | 8765 | Hermes gadget WebSocket (for D.A.S.H) | `/gadget`. Also the default for mcp-kanka: don't run both on one host |

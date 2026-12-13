@@ -124,6 +124,8 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | FAITH, Hermes, phone brain → Atlas | truck status, weather, lights, fob, hotspot as tools | MCP at truckd `/mcp`, read or owner token; every call logged, synced to Overseer |
 | T.I.T.A.N → titan-hands | start/restart/list containers, AMP games | private network, its own allowlist |
 | T.I.T.A.N → Hermes | incident webhook | signed hook |
+| Argos → argos-train | Models -> Train: one LoRA job at a time on the card Argos picks | `:8196` on `ai_net`, bearer `ARGOS_TRAIN_KEY` |
+| Argos → Overseer | training set for Models -> Train | `GET /api/dataset?split=sft`, `read` token |
 | T.I.T.A.N → Overseer | `house_history`: catch-up embed, then search of house sources | `POST /api/embed`, `GET /api/search`, `lookup` token |
 | T.I.T.A.N checks → apps | health, uptime, Uptime Kuma, Gatus | HTTP/TCP |
 | T.I.T.A.N and Overseer deep checks → Home Assistant, Plex, Hermes box | Checkmk-style OK/WARN/CRIT and numbers | HA long-lived token, `X-Plex-Token`, Hermes API key (optional, full key); GETs only |

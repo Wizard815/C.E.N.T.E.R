@@ -34,7 +34,16 @@ only, never a workflow. When Argos unloads the model, the bridge tells
 ComfyUI to free the card. The 3D nodes are untested on gfx906 so far.
 Guide: [comfyui-images-and-3d](https://github.com/Wizard815/argos/blob/main/docs/kb/guides/model-runtime/comfyui-images-and-3d.md).
 
+## argos-train (LoRAs)
+
+Trains LoRAs for Argos's Train tab: Hugging Face PEFT on mixa3607's gfx906
+PyTorch (ROCm 10.1), fp16 (no bf16 on the MI50), converter from the
+mx-llama.cpp fork. Unsloth and Axolotl don't support gfx906. The LoRA lands
+in `models/loras/house/`. Guide:
+[train-loras](https://github.com/Wizard815/argos/blob/main/docs/kb/guides/model-runtime/train-loras.md).
+Untested on a real MI50 so far.
+
 Hardware: MI50s on Unraid (32 GB each), one more MI50 on the second PC via
 `argos-node`, and an NVIDIA P4 used by the `gpu` runner.
 
-_As of 2026-12-12._
+_As of 2026-12-13._

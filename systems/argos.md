@@ -35,6 +35,11 @@ through it.
   GPUs; models get a machine list.
 - **Engines:** fronts the mx-llama.cpp fork, the whisper.cpp fork, Kokoro
   (voice) and sidecar engines it starts on demand.
+- **Train (Models -> Train):** makes a LoRA from Overseer's training set or a
+  `.jsonl` on one MI50, through the `argos-train` container
+  ([docker/train](https://github.com/Wizard815/argos/tree/main/docker/train)).
+  Off until Wizard turns on Training allowed. Default base: Gemma 4 12B.
+  Built 2026-12-13, tested on CPU with tiny models only.
 - Has its own assistant, MCP endpoint and Prometheus `/metrics`.
 
 ## Talks to
@@ -47,6 +52,8 @@ through it.
 | Overseer | captures, metrics, callers | Overseer pulls |
 | T.I.T.A.N, FAITH, scripts | plan calls around what is loaded | `GET /api/schedule/status` with their key; `control` keys may load/unload/keep |
 | Odysseus | its Cookbook launch commands become Argos profiles | |
+| argos-train | train a LoRA on one card | `http://argos-train:8196`, `ARGOS_TRAIN_KEY` (same value both sides) |
+| Overseer | training set for Train | `GET /api/dataset?split=sft`, read token in `OVERSEER_TOKEN` |
 
 ## Rules that matter
 
