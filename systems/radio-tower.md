@@ -23,7 +23,7 @@ server room to office is fine, server room to kitchen never.
 An @mention is answered through that app's own door, so the app's own rules
 decide the answer. Answers are never routed again, which stops loops.
 
-Posts carry [house tags](../docs/tags.md): `[[plex]]`, `#kitchen`,
+Posts carry [house tags](../docs/tags.md): `[plex]`, `#kitchen`,
 `{6:30pm}`, `"dinner"`. They come back with each post (worked out from the
 text, never stored), can filter reads (`?tag=plex`, `radio_read` `tag`), and
 show as chips on the page. `RADIO_TAG_APPS` and `RADIO_TAG_PLACES` add names.

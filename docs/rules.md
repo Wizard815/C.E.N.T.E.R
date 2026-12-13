@@ -68,7 +68,7 @@ adds detail and wins for that repo.
   privacy rule still holds: group channels get household tokens, DMs the
   person's own. Alerts that must reach a phone with no Mattermost can also go
   through ntfy or Home Assistant.
-- **One tag syntax everywhere** ([House tags](tags.md)): `[[app]]`,
+- **One tag syntax everywhere** ([House tags](tags.md)): `[app]`,
   `#place`, `{time}`, `"event"` next to a time, `@assistant`. Tags are names,
   never orders.
 

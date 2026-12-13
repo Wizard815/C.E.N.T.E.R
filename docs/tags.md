@@ -5,8 +5,9 @@ people read them. As of 2026-12-13.
 
 | Write | Means | Example |
 |---|---|---|
-| `[[plex]]` `[[PLEX]]` | an app or service, any case | `[[alexandria]] is slow` |
-| `[[Some Note]]` | a page or note, when no app has that name | `[[Garage Plan]]` |
+| `[plex]` `[PLEX]` | an app or service, any case | `[alexandria] is slow` |
+| `[kitchen]` | a place, same as `#kitchen` | `lights in the [kitchen]` |
+| `[[Some Note]]` | wiki style: an app or place too, and an unknown name is a page or note | `[[Garage Plan]]` |
 | `#kitchen` | a place, when the place list has it | `dinner in the #kitchen` |
 | `#backups` | a topic, for anything else | `#backups ran fine` |
 | `{6:30pm}` | an exact time; the app works out the date and zone | `{tomorrow 6pm}`, `{friday 7:30pm}`, `{Dec 24 5pm}`, `{tomorrow}` |
@@ -45,13 +46,16 @@ people read them. As of 2026-12-13.
   Money apps are left out on purpose. Each app adds its own names.
 - **Places:** Home Assistant's areas (FAITH reads them with the caller's own
   token), plus a list in config.
-- Names match loosely: `[[T.I.T.A.N]]`, `[[titan]]` and `[[Titan]]` are the
+- Names match loosely: `[T.I.T.A.N]`, `[titan]` and `[Titan]` are the
   same; `#living_room` matches the area "Living Room".
-- An unknown `[[name]]` is a link, an unknown `#name` a topic. Nothing fails.
+- An unknown `[name]` stays plain text: single brackets are common in normal
+  writing (`[sic]`, `[INFO]`, `[x]`, markdown links `[text](url)`). Wizard
+  chose single brackets on 2026-12-12; `[[name]]` still works, and an unknown
+  `[[name]]` is a link. An unknown `#name` is a topic. Nothing fails.
 
 ## Rules
 
-- **Tags are names, never orders.** A tag never runs anything. `[[plex]]` in a
+- **Tags are names, never orders.** A tag never runs anything. `[plex]` in a
   post doesn't restart Plex; fixes still need Wizard's Yes in the app that owns
   them.
 - **Tags don't widen what anyone sees.** A tag is found in text a person or a
