@@ -7,7 +7,7 @@ the files in `/work/out`. It also keeps a searchable history.
 
 - **Repo:** [Wizard815/workshop](https://github.com/Wizard815/workshop) (Go)
 - **Runs on:** Unraid, one container with its own rootless Docker inside (`privileged`, `/dev/net/tun`), port 8175, on `ai_net`
-- **Status:** built and tested against real Docker and a stand-in Forgejo, as of 2026-12-13 (workspace ports for B.M.O added the same day). Wizard's first build on Unraid is running now. Not tested: rootless Docker on Unraid, package installs, real Forgejo runners, GPUs.
+- **Status:** built and tested against real Docker and a stand-in Forgejo, as of 2026-12-13 (workspace ports for B.M.O and nodes on other PCs added the same day; nodes tested with hub and node on one Docker only). Wizard's first build on Unraid is running now. Not tested: rootless Docker on Unraid, package installs, real Forgejo runners, GPUs.
 
 ## What it does
 
