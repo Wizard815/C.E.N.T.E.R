@@ -38,6 +38,7 @@ flowchart TB
   atlas[A.T.L.A.S truckd]
   fw[Sophos firewall]
   radio[Radio Tower]
+  shop[Workshop]
 
   argos --> engines
   node -- heartbeat --> argos
@@ -60,6 +61,8 @@ flowchart TB
   radio -- faith_ask, household --> faith
   titan -- signed hook --> radio
   radio -- push --> overseer
+  shop -- dispatch --> forge
+  overseer -. read key .-> shop
   plaid --> firefly
   coin --> firefly & plaid
   omi --> wiki & allg

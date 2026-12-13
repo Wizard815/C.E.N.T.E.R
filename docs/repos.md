@@ -13,6 +13,7 @@ wrote it; "fork" means it tracks someone else's project.
 | A.U.T.O | a.u.t.o | own | main | Shield | [A.U.T.O](../systems/auto.md) |
 | radio-tower | radio-tower | own | main | Shield | [Radio Tower](../systems/radio-tower.md) |
 | B.M.O | b.m.o | own | main | Shield | [B.M.O](../systems/bmo.md) |
+| workshop | workshop | own | main | Shield | [Workshop](../systems/workshop.md) |
 | drawtoasset | drawtoasset | own | main | Shield (Blender is GPL, downloaded into the image) | [drawtoasset](../systems/drawtoasset.md) |
 | D.A.S.H | d.a.s.h | own | main | Shield | [D.A.S.H](../systems/dash.md) |
 | A.T.L.A.S | a.t.l.a.s | own | main | Shield | [A.T.L.A.S](../systems/atlas.md) |
