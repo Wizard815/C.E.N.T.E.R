@@ -28,10 +28,11 @@ in shipped content" side.
 
 | Who | Why | How |
 |---|---|---|
-| [Argos](argos.md) (optional) | which model the Assistant uses | `GET /api/assistant/status` (`models.chat`, must be an engine model), API key with scheduler access read |
-| [Argos](argos.md) (optional) | words to settings | `POST /v1/chat/completions` with that model (or `DTA_ARGOS_MODEL`), `X-Argos-Priority: low`, `DTA_ARGOS_KEY` if needed |
+| [Argos](argos.md) (optional) | words to settings | `POST /v1/chat/completions`, model `assistant` (Argos swaps in the Assistant's chat model; older Argos: read `GET /api/assistant/status`), `X-Argos-Priority: low`, `DTA_ARGOS_KEY` with scheduler access read |
+| [Argos](argos.md) (optional) | step 2: 3D from a picture | `POST /api/images/upload` (`from: drawtoasset`), then the browser opens `#images?pic=<id>&kind=mesh-image`. One way: Argos never calls back. The result is AI 3D (Steam disclosure) |
+| Argos sidebar | link + health dot | Argos Settings → Add-ons polls `GET /api/me` (401 counts as up) |
 
-Nothing else calls it. It is not the ComfyUI stack: image-to-3D models there
+Nothing else calls it, and nothing comes back from Argos. It is not the ComfyUI stack: image-to-3D models there
 make AI content that needs Steam disclosure; drawtoasset doesn't use them.
 
 ## Rules that matter
