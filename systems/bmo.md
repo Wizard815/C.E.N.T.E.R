@@ -7,8 +7,8 @@ a virtual screen and Godot MCP Runtime, so an agent can play the game, take
 screenshots, press keys and profile it. People watch on the Godot Dashboard.
 
 - **Repo:** [Wizard815/B.M.O](https://github.com/Wizard815/B.M.O) (Go)
-- **Runs on:** Unraid, port 8070, one container: the lab and its own rootless Docker for test runs
-- **Status:** built; Unraid deploy untested, GPU runs on hold, as of 2026-12-03
+- **Runs on:** Unraid, port 8070, one small container (the lab). Test runs live in [Workshop](workshop.md); standalone it can still keep its own rootless Docker
+- **Status:** built; runs on Workshop tried end to end on cloud Docker (game, FPS, screenshots, live view); Unraid deploy untested, GPU runs on hold, as of 2026-12-13
 
 ## What it does
 
@@ -22,17 +22,20 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
 | Who | Why | How |
 |---|---|---|
 | agents | start and drive runs | `/mcp`, `BMO_TOKEN` |
+| [Workshop](workshop.md) | the run containers: one workspace per run, queue, limits, history | `/api` as caller `bmo` (`BMO_WORKSHOP_KEY` = `WORKSHOP_KEY_BMO`); runner API and noVNC through Workshop's port proxy |
 | [Overseer](overseer.md) | run history | `BMO_READ_TOKEN`, `/api/runs` (collector not built) |
 | [Forgejo](forge.md) | CI smoke tests | `scripts/ci-smoke.sh` |
 
 ## Rules that matter
 
 - Runs never touch Unraid's Docker; no host sockets or folders in runs.
+- Workshop's key stays with B.M.O; Workshop drops it before a request reaches the run.
 - Runs are locked down: no capabilities, limits on memory, CPU, processes.
 - Tests must never slow Unraid's other work.
 
 ## Where to read more
 
+[docs/workshop.md](https://github.com/Wizard815/B.M.O/blob/main/docs/workshop.md),
 [docs/setup.md](https://github.com/Wizard815/B.M.O/blob/main/docs/setup.md),
 [docs/api.md](https://github.com/Wizard815/B.M.O/blob/main/docs/api.md),
 [docs/gpu.md](https://github.com/Wizard815/B.M.O/blob/main/docs/gpu.md)
