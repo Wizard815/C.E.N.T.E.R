@@ -21,7 +21,9 @@ Wizard's coding and operations agent and its workspace.
 - **Browser panel:** one browser, driven by the chat model (not a second
   model); you watch it live.
 - **Sandboxes:** throwaway containers on their own rootless Docker, internet
-  only through an allowlist proxy, never the LAN.
+  only through an allowlist proxy, never the LAN. They can also go on
+  [Workshop](workshop.md): there the network is off unless a profile turns it
+  on, and on means the whole network (no proxy there yet).
 - **Federation:** Studios pair with a one-time code and pass messages and
   tasks.
 - **Git forges:** pick GitHub or Forgejo per project.
@@ -36,6 +38,7 @@ Wizard's coding and operations agent and its workspace.
 | [D.A.S.H](dash.md) | voice, cards, approvals on the handheld | `gadget` plugin WebSocket on 8765 |
 | [F.A.I.T.H](faith.md) | FAITH starts Studio projects for Wizard; Studio calls FAITH's `/mcp` | Studio account, person token |
 | [T.I.T.A.N](titan.md), [A.U.T.O](auto.md) | incidents, audits | webhooks, MCP |
+| [Workshop](workshop.md) | sandboxes on Workshop (caller `hermes`) | `/api` with `STUDIO_WORKSHOP_URL`/`STUDIO_WORKSHOP_KEY` |
 | [Overseer](overseer.md) | agent runs for training | Overseer reads the Hermes folder |
 | Omi, Orb, UpstreamManager | links and status | their tokens |
 

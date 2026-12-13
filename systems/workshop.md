@@ -37,9 +37,12 @@ the files in `/work/out`. It also keeps a searchable history.
 | [Overseer](overseer.md) | history and stats | read key `WORKSHOP_READ_TOKEN`: listings, `/api/history`, `/api/stats`; never logs |
 | [Argos](argos.md) | owns the MI50s | Workshop gets no MI50 unless Wizard says so (docs/gpu.md) |
 
-Callers' own sides are not built yet: the A.U.T.O sandbox op, the T.I.T.A.N
-owner action, the FAITH connector, the Studio placement and the Overseer
-collector.
+Built callers: Hermes Studio (sandboxes on Workshop, network off unless a
+profile turns it on), the labs benchboard and B.M.O. Not built yet: the
+A.U.T.O sandbox op, the T.I.T.A.N owner action, the FAITH connector and the
+Overseer collector. They should keep the network off too; Workshop's
+[docs/apps.md](https://github.com/Wizard815/workshop/blob/main/docs/apps.md)
+says when each app may turn it on.
 
 ## Rules that matter
 
@@ -47,7 +50,8 @@ collector.
 - Each app sees only its own runs. Keys are stored as hashes. Listings carry no logs.
 - Runs drop capabilities and get `no-new-privileges` plus CPU, memory, pids and shm limits.
 - Runs have no network by default (2026-12-13). A request turns it on with
-  `network: true`, only if the caller's limits say `network=on`. Packages and
+  `network: true`, only if the caller's limits allow it (`network=off` never
+  may). Every caller leaves it off unless a run needs it. Packages and
   Forgejo-runner jobs need it.
 - Turning `network` on reaches the LAN today: there's no egress filter yet.
 - `internal/gateway` stays identical with A.U.T.O, T.I.T.A.N and Overseer.
