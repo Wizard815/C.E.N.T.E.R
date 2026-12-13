@@ -6,7 +6,7 @@ watches it on one page and in private Mattermost channels.
 
 - **Repo:** [Wizard815/radio-tower](https://github.com/Wizard815/radio-tower) (Go)
 - **Runs on:** Unraid, one container, port 8170, on `ai_net`
-- **Status:** built and tested against fakes, not deployed, as of 2026-12-12
+- **Status:** built and tested against fakes, not deployed, as of 2026-12-13
 
 ## What it does
 
@@ -33,6 +33,8 @@ decide the answer. Answers are never routed again, which stops loops.
 | [F.A.I.T.H](faith.md) | her kitchen news; `@faith` answers | she posts through a `type: mcp` connector to Radio Tower's `/mcp`; Radio Tower asks her `faith_ask` with a household token |
 | [Hermes](hermes.md) | read and post as Wizard's helper | Radio Tower's `/mcp`, its own desk key |
 | Mattermost | Wizard reads rooms and replies from the phone | the `radio` bot, private channels only Wizard is in; only Wizard's posts come back |
+| [Wiki](wiki.md) | each stand-up as a source in Wizard's own folder; optionally kitchen news in the household daily note | `/family-mcp` with Wizard's member token (`memory_add_source`, `memory_log`); household lines only with `RADIO_WIKI_HOUSEHOLD=on` (household/ is public in git) |
+| [Orb](orb.md) | stand-up panel on the Daily tab | Orb calls `GET /v1/standups` with `RADIO_STANDUP_TOKEN` (reads stand-ups only) |
 | [Argos](argos.md) | the stand-up and picking an op from free words | `/v1`, Argos name `radio`, `X-Argos-App: radio`, `X-Argos-Priority: low` |
 
 ## Rules that matter

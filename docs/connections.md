@@ -61,6 +61,8 @@ flowchart TB
   radio -- faith_ask, household --> faith
   titan -- signed hook --> radio
   radio -- push --> overseer
+  radio -- stand-ups --> wiki
+  orb -- stand-ups --> radio
   shop -- dispatch --> forge
   overseer -. read key .-> shop
   plaid --> firefly
@@ -111,6 +113,8 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | FAITH → Hermes Studio | projects and jobs for Wizard only | Studio account `owner: wizard`; Studio calls back on FAITH `/mcp` |
 | Radio Tower → T.I.T.A.N, A.U.T.O, Overseer | answers to @mentions, A.U.T.O problems, A.U.T.O fix proposals | run gateway with `radio` keys: T.I.T.A.N read (role friend), A.U.T.O read+run, Overseer read; never approve |
 | Radio Tower → FAITH | `@faith` answers (Wizard's asks only by default) | her `/mcp` `faith_ask`, household token |
+| Radio Tower → wiki | stand-ups into Wizard's own raw/sources; kitchen lines into household/daily only if switched on | `/family-mcp`, Wizard's member token |
+| Orb → Radio Tower | the stand-up panel | `GET /v1/standups`, `RADIO_STANDUP_TOKEN` |
 | FAITH, Hermes → Radio Tower | posting and reading rooms | Radio Tower `/mcp`, a desk key each |
 | T.I.T.A.N → Radio Tower | needs_owner, self_fix, back_up | signed hook in `notify.hooks` (HMAC, own secret) |
 | Radio Tower → Overseer | every post | `/api/ingest`, stored as `import:radio` |
