@@ -5,7 +5,7 @@ repo of Wizard's.
 
 | App | Port | What it's for | Who uses it |
 |---|---|---|---|
-| **Home Assistant** | | the house: lights, locks, sensors, voice | FAITH (hands), D.A.S.H HA mod, A.T.L.A.S (MQTT), Overseer (history) |
+| **[Home Assistant](home-assistant.md)** | 8123 | the house: lights, locks, sensors, voice, homelab dashboards | FAITH (hands), D.A.S.H HA mod, A.T.L.A.S (MQTT), Overseer (history) |
 | **Immich** | 8407 | family photos | FAITH (per-person keys), Orb widget, Overseer (counts only), Studio skill |
 | **Homebox** | 8111 | house inventory | FAITH inventory tools; private tag hides items from kids |
 | **Mealie** | 8110 | recipes | |

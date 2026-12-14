@@ -21,6 +21,7 @@ It's written for two readers:
 | [The whole system on one page](docs/overview.md) | first, always |
 | [Names and words](docs/glossary.md) | a name like Big_Mama, L.I.N.K or "hyft" means nothing to you |
 | [Who talks to whom](docs/connections.md) | you're changing an API, a token or a network |
+| [The LLM setup](docs/llm-setup.md) | which model each app gets, which card it runs on, traps |
 | [Ports](docs/ports.md) | you need an app's address or a free port |
 | [House rules](docs/rules.md) | before you change any app |
 | [Join the hive](docs/hive.md) | adding a second computer: the child connectors for Argos, Overseer, FAITH, T.I.T.A.N and A.U.T.O |
@@ -41,7 +42,7 @@ It's written for two readers:
 | Upkeep | [A.U.T.O](systems/auto.md) · [Fan bridge](systems/fan-bridge.md) · [Arbiter](systems/arbiter.md) |
 | Work and code | [Hermes (Agent + Studio)](systems/hermes.md) · [UpstreamManager and Forgejo](systems/forge.md) · [B.M.O](systems/bmo.md) · [Workshop](systems/workshop.md) · [drawtoasset](systems/drawtoasset.md) · [labs](systems/labs.md) · [Other tools](systems/other-tools.md) |
 | Devices and the truck | [D.A.S.H](systems/dash.md) · [S.C.R.E.E.N](systems/screen.md) · [A.T.L.A.S](systems/atlas.md) |
-| Home life | [ALLGlance](systems/allglance.md) · [Money (Coinpile + Plaid connector)](systems/money.md) · [Alexandria](systems/alexandria.md) · [Home apps](systems/home-apps.md) |
+| Home life | [ALLGlance](systems/allglance.md) · [Money (Coinpile + Plaid connector)](systems/money.md) · [Alexandria](systems/alexandria.md) · [Home Assistant](systems/home-assistant.md) · [Home apps](systems/home-apps.md) |
 
 ## The shape of it in one picture
 

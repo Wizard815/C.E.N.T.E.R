@@ -68,6 +68,7 @@ and devices that reach all of it.
 | [ALLGlance](../systems/allglance.md) | family calendar, tasks, life events as one MCP + REST + CalDAV surface |
 | [Money](../systems/money.md) | Coinpile (friendly Firefly III view + agent + trading) and the Plaid-to-Firefly connector |
 | [Alexandria](../systems/alexandria.md) | tabletop RPG app for the game table, local AI |
+| [Home Assistant](../systems/home-assistant.md) | the house's hands, voice pipelines and the admin Homelab dashboard; model setup in [the LLM setup](llm-setup.md) |
 | [Home apps](../systems/home-apps.md) | Home Assistant, Immich, Homebox, the *arr media stack, ntfy, Mattermost (the chat hub for the whole AI stack) |
 
 ## Where the data lives
