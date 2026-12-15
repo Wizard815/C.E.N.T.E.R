@@ -34,6 +34,7 @@ repo before trusting a row; a few are known clashes.
 | 8130 | T.I.T.A.N | titan-hands is on a private network |
 | 8140 | A.U.T.O hub | |
 | 8150 | DASH gateway | behind the reverse proxy with HTTPS |
+| 8185 | getmytools (planned) | page, `/api`, `/mcp` |
 | 8188 | ComfyUI (pictures and 3D, behind Argos) | `comfyui` on `ai_net` |
 | 8170 | Radio Tower | page, API, `/mcp`, `/hooks/titan` |
 | 8175 | Workshop | page, `/api`, `/mcp`, `/v1` run gateway; runners call back on `/job/` |

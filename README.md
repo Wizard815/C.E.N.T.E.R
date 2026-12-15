@@ -41,7 +41,7 @@ It's written for two readers:
 | Memory | [Overseer](systems/overseer.md) · [The wiki (LLM will remember this)](systems/wiki.md) |
 | Assistants together | [Radio Tower](systems/radio-tower.md) |
 | Upkeep | [A.U.T.O](systems/auto.md) · [Fan bridge](systems/fan-bridge.md) · [Arbiter](systems/arbiter.md) |
-| Work and code | [Hermes (Agent + Studio)](systems/hermes.md) · [UpstreamManager and Forgejo](systems/forge.md) · [B.M.O](systems/bmo.md) · [Workshop](systems/workshop.md) · [drawtoasset](systems/drawtoasset.md) · [labs](systems/labs.md) · [Other tools](systems/other-tools.md) |
+| Work and code | [Hermes (Agent + Studio)](systems/hermes.md) · [UpstreamManager and Forgejo](systems/forge.md) · [B.M.O](systems/bmo.md) · [Workshop](systems/workshop.md) · [getmytools](systems/getmytools.md) · [drawtoasset](systems/drawtoasset.md) · [labs](systems/labs.md) · [Other tools](systems/other-tools.md) |
 | Devices and the truck | [D.A.S.H](systems/dash.md) · [S.C.R.E.E.N](systems/screen.md) · [A.T.L.A.S](systems/atlas.md) |
 | Home life | [ALLGlance](systems/allglance.md) · [Money (Coinpile + Plaid connector)](systems/money.md) · [Alexandria](systems/alexandria.md) · [Home Assistant](systems/home-assistant.md) · [Home apps](systems/home-apps.md) |
 | Login | [Authentik](systems/authentik.md) |
