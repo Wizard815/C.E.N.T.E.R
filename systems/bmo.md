@@ -29,6 +29,10 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
   the button masher, agents and the vision playtest work; to-do lists and
   advanced checks stay Godot only. Only tried with a small test game so far
   (PR 2, 2026-12-15).
+- Challenges: a game prints `[bmo]` `try`/`done`/`fail` for its hard bits
+  and B.M.O says "made it 2 of 14 tries", with a `too_hard` note under
+  `BMO_CHALLENGE_PASS`. After a vision playtest an optional chat model on
+  Argos (`BMO_VISION_REPORT_MODEL`) writes unverified notes (PR 2).
 
 ## Talks to
 
