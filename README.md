@@ -24,6 +24,7 @@ It's written for two readers:
 | [The LLM setup](docs/llm-setup.md) | which model each app gets, which card it runs on, traps |
 | [Ports](docs/ports.md) | you need an app's address or a free port |
 | [House rules](docs/rules.md) | before you change any app |
+| [The two-PC homelab today](docs/two-pcs.md) | what runs on the main server and the second PC, and how code reaches each |
 | [Join the hive](docs/hive.md) | adding a second computer: the child connectors for Argos, Overseer, FAITH, T.I.T.A.N and A.U.T.O |
 | [Run gateway](docs/run-gateway.md) | one app or script starting work in A.U.T.O, T.I.T.A.N or Overseer |
 | [House tags](docs/tags.md) | writing or reading [plex], #kitchen, {6:30pm} or "dinner" in any app |

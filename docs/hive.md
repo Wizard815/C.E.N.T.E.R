@@ -1,5 +1,8 @@
 # Join the hive: adding another computer
 
+For the house as it is today (main server plus one second PC), see
+[The two-PC homelab today](two-pcs.md).
+
 _As of 2026-12-13._ FAITH is the bee, so the lab is the **hive**. The Unraid
 server is the main hive. Any other computer (a second PC with a GPU, the
 Hermes box, an office PC with a printer) joins as a **child**: it runs a

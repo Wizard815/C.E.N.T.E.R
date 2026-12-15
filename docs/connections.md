@@ -159,7 +159,7 @@ Every app below keeps its own local admin login as a break-glass.
 | Cloudflare Access → Authentik | login method for every public admin route | OIDC, `groups` claim; Access policy "Admin" accepts group `admin` |
 | Reverse proxy → Authentik | login in front of admin tools that have none of their own (and Argos's UI, Radio Tower, Odysseus) | forward auth, domain mode, embedded outpost; `admin` group only; API paths bypass |
 | Authentik → Pondering Orb | Orb sits behind Authentik | proxy provider, `admin` only |
-| Reverse proxy → gated apps | who is signed in | `X-authentik-username`, `-groups`, `-email` headers. Nothing reads them yet (phase 3 plan) |
+| Reverse proxy → gated apps | who is signed in | `X-authentik-username`, `-groups`, `-email` headers plus the shared `X-Authentik-Gate` secret. F.A.I.T.H, T.I.T.A.N, ALLGlance, Coinpile, Overseer and Radio Tower turn them into their own session; Alexandria's code is ready but off |
 | Authentik → FAITH, HA, wiki, ALLGlance, Coinpile | roster | read-only report (`roster/sync.sh`); adding a person is done by hand |
 
 Not on Authentik, on purpose: Home Assistant, Vaultwarden, Obsidian LiveSync,

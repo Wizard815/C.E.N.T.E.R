@@ -10,7 +10,7 @@ behind it. Off-the-shelf.
   `authentik-postgresql` (port 9000; outside through the reverse proxy and the
   tunnel as `auth.*`)
 - **Status:** built and running, as of 2026-12-14. Phases 0-2 done, Cloudflare
-  Access signs in with Authentik, phase 3 (the house's own apps) planned only.
+  Access signs in with Authentik, and the house's own apps accept the login (phase 3).
 
 ## What it does
 
@@ -45,6 +45,24 @@ behind it. Off-the-shelf.
 
   The Kanka MCP server was open with no key and is now switched off.
 
+- **The house's own apps** accept the login through the reverse proxy's
+  headers (`X-authentik-*` plus a shared secret, `X-Authentik-Gate`). Each one
+  is off until its `*_AUTHENTIK_GATE_SECRET` is set:
+
+  | App | Address behind the gate | Who | What the login becomes |
+  |---|---|---|---|
+  | F.A.I.T.H | `faith.*` (home network) | the family | the person's own FAITH session (`authentik:` in people, else the id); FAITH's role stays and the Authentik group must be at least that; paired screens keep PINs |
+  | T.I.T.A.N | `titan.*` (home network) | the family | an existing T.I.T.A.N account (`TITAN_AUTHENTIK_USERS`); its role stays |
+  | ALLGlance | `glance.*` (home network) | the family | the scope of that person's `alg_` token (`--authentik`) |
+  | Coinpile | the money address | admin, parent | the person who linked Firefly III, by email; never kids |
+  | Overseer | `overseer.*` (home network) | admin | admin on the page, no pasted token |
+  | Radio Tower | the radio address | admin | Wizard's session |
+  | Alexandria | none yet (players without Authentik use it) | | code ready, switched off |
+  | Argos | the gated UI | admin | nothing to change: its keys guard `/v1` and `/api` |
+
+  Nobody is created by a login: each app's own people list still decides who
+  exists. The secret lives only in the reverse proxy and each app's env.
+
 ## Talks to
 
 | System | Why | How |
@@ -54,6 +72,7 @@ behind it. Off-the-shelf.
 | The OIDC apps above | sign-in | OIDC, issuer `/application/o/<app>/` |
 | Home Assistant | login alerts to Wizard's phone; up/down tile | webhook (local only) from a notification rule for the `admin` group: failed and suspicious sign-ins |
 | T.I.T.A.N | health check `authentik` | HTTP `/-/health/live/` |
+| The second PC | nothing directly: its work shows up in the main server's apps | see [The two-PC homelab](../docs/two-pcs.md) |
 | FAITH, Home Assistant, wiki, ALLGlance, Coinpile | roster | `roster/sync.sh` is a read-only report of who is missing where; adding a person stays a manual step |
 
 ## Rules that matter
