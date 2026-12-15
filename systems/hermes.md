@@ -27,6 +27,7 @@ Wizard's coding and operations agent and its workspace.
 - **Federation:** Studios pair with a one-time code and pass messages and
   tasks.
 - **Git forges:** pick GitHub or Forgejo per project.
+- **Studio-cli:** the same idea in a terminal, and an agent you can pick for a Studio chat. [page](studio-cli.md)
 - Reply styles: emoji (default) and caveman.
 
 ## Talks to

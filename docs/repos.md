@@ -32,7 +32,7 @@ wrote it; "fork" means it tracks someone else's project.
 | Arbiter | arbiter | own | main | MIT (imports GPL Unmanic) | [Arbiter](../systems/arbiter.md) |
 | milaclone-mcp | milaclone-mcp | own, with co-authors | main | MIT | [Other tools](../systems/other-tools.md) |
 | hermes-agent | hermes-agent | fork of Nous Research | main | MIT (upstream) | [Hermes](../systems/hermes.md) |
-| hermes-studio | hermes-studio | fork of Ekko Studio | main | BSL 1.1 (upstream) | [Hermes](../systems/hermes.md) |
+| hermes-studio | hermes-studio | fork of Ekko Studio | main | BSL 1.1 (upstream) | [Hermes](../systems/hermes.md), [Studio-cli](../systems/studio-cli.md) (`packages/studio-cli`) |
 | omi-local | omi-local | fork of Omi | main (PRs only) | MIT (upstream) | [Omi](../systems/omi.md) |
 | mx-llama.cpp-Rocm10 | mx-llama.cpp-rocm10 | fork | master | MIT (upstream) | [Engines](../systems/engines.md) |
 | whisper.cpp-rocm10-gfx906 | whisper.cpp-rocm10-gfx906 | fork | master | MIT (upstream) | [Engines](../systems/engines.md) |

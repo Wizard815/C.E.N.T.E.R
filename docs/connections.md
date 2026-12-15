@@ -150,6 +150,9 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | L.A.B (Live Argos Board) → Argos | runs speed chats, checklists and llama-bench on each PC, reads GPUs | HTTP, Argos key from an env var named in `benchboard.yaml` |
 | Harnesses → getmytools → MCP servers | a model asks for tools in plain words; getmytools hands over one to three and calls them | `/mcp` or `/api` with `GMT_KEY_<NAME>`; upstream keys in `servers.json` env names; decision model via Argos |
 | L.A.B → Workshop | shows and steers the queue on its `/workshop` page | `/api`, `WORKSHOP_KEY` |
+| Studio-cli → Argos, Hermes Studio | the model; Studio's chats, project coordinators and MCP servers | `/v1` with `ARGOS_URL`; `STUDIO_URL` + `STUDIO_TOKEN`, MCP gateway only for servers a super admin exposed |
+| Studio-cli → Radio Tower, Workshop, run gateways | rooms, jobs and clean-room workspaces, look-ups and fix proposals on A.U.T.O, T.I.T.A.N, Overseer | their `/mcp` and `/v1/runs` with a key per app; it never answers an approval |
+| Hermes Studio → Studio-cli | Studio-cli as a chat agent | Studio's built-in plugin starts `studio-cli acp` on the Studio machine |
 
 ## Login (Authentik)
 

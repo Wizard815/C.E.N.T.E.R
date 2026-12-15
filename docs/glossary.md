@@ -30,6 +30,7 @@ spelled with dots (F.A.I.T.H), but repos lowercase them when cloned
 | **Pondering Orb** ("the Orb") | | Wizard's personal command center. [page](../systems/orb.md) |
 | **the Golem** | | the Orb's built-in assistant |
 | **Hermes** | | Hermes Agent (Nous Research, forked) and Hermes Studio (Ekko Studio, forked). [page](../systems/hermes.md) |
+| **Studio-cli** | | Wizard's bash-first terminal agent, also a chat agent inside Hermes Studio. Lives in the hermes-studio repo. [page](../systems/studio-cli.md) |
 | **Codebox** | | the old Hermes box (an Intel NUC) in the wiki's notes |
 | **Arbiter** | | Unmanic plugins repo (Arbiter service + Media Doctor). [page](../systems/arbiter.md) |
 | **fan-bridge** | | the `ilofanmonitorgpu` app: GPU temps drive iLO fans. [page](../systems/fan-bridge.md) |
