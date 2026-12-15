@@ -10,6 +10,7 @@ spelled with dots (F.A.I.T.H), but repos lowercase them when cloned
 |---|---|---|
 | **House tags** | | `[app]`, `#place`, `{time}`, `"event"`, `@assistant`: one tag syntax in every app. [page](tags.md) |
 | **Argos** | | the model hub. [page](../systems/argos.md) |
+| **Authentik** | | the family login: one account per person, role groups admin/parent/kid-pro/kid-lite. [page](../systems/authentik.md) |
 | **Home (quick)** | | Home Assistant's fast voice pipeline: Gemma 4 E2B on the T400. [page](../systems/home-assistant.md) |
 | **Argos Builder** | | Argos's profile builder on its own: build launch profiles, export configs to paste. [page](../systems/argos-builder.md) |
 | **F.A.I.T.H** | Family Agent for Intelligent Tasks & Help | the family assistant; "she". [page](../systems/faith.md) |

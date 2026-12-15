@@ -1,0 +1,65 @@
+# Authentik (the family login)
+
+One account per person for the whole house. Authentik says who someone is and
+which role group they are in; the apps either sign people in through it or sit
+behind it. Off-the-shelf.
+
+- **Repo:** none on GitHub. A local repo on Unraid (`appdata/authentik/src`)
+  holds the compose file, the setup script and the notes.
+- **Runs on:** Unraid, containers `authentik-server`, `authentik-worker`,
+  `authentik-postgresql` (port 9000; outside through the reverse proxy and the
+  tunnel as `auth.*`)
+- **Status:** built and running, as of 2026-12-14. Phases 0-2 done, phase 3
+  (the house's own apps) planned only.
+
+## What it does
+
+- **Role groups:** `admin`, `parent`, `kid-pro`, `kid-lite`. Same names as
+  FAITH's roles. FAITH is the roster of people, not the login.
+- **Three ways an app uses it:**
+
+  | Way | Apps | Who may use them |
+  |---|---|---|
+  | "Sign in with Authentik" button (OIDC) | Immich, Mealie, Forgejo, Overseer's Grafana, Mattermost (Team Edition, through its GitLab setting), Homebox, Audiobookshelf | per app: family groups; Grafana admin + parent; Forgejo and Homebox not `kid-lite` |
+  | Authentik as the proxy | Pondering Orb | admin |
+  | Forward auth at the reverse proxy (one cookie for the whole domain) | code-server, Guacamole, Syncthing, the Unraid UI, Argos UI, n8n, copyparty, Tachidesk, L.A.B, Radio Tower, Odysseus, Spotiarr, Milaclone | admin |
+
+- **Bypass paths:** forward-auth hosts let APIs through without the login, so
+  phone apps and service calls keep working: Argos `/v1/` and `/api/` (Argos
+  checks its own keys), n8n webhooks, forms and MCP, copyparty `/share/`,
+  Radio Tower and Odysseus `/api/` (their own logins).
+- **Break-glass:** every app keeps one local admin login, so an Authentik
+  outage never locks anyone out.
+- **Secrets:** client ids and secrets in the devtools keys folder; people's
+  passwords in an encrypted vault there.
+
+## Talks to
+
+| System | Why | How |
+|---|---|---|
+| Reverse proxy (NPM) | forward auth on gated hosts | `auth_request` to the embedded outpost; a managed block in each host's advanced config |
+| Cloudflare tunnel | the login from outside the house | public hostname `auth.*` → `authentik-server:9000`. Tunnel routes for gated apps must go to NPM, not straight to the container, or they skip the login |
+| The OIDC apps above | sign-in | OIDC, issuer `/application/o/<app>/` |
+| FAITH, Home Assistant, wiki, ALLGlance, Coinpile | roster | `roster/sync.sh` is a read-only report of who is missing where; adding a person stays a manual step |
+
+## Rules that matter
+
+- Never put a login in front of: Home Assistant, Vaultwarden, Obsidian
+  LiveSync, the MCP servers, the Plaid gateway, Plex, Seerr, Hermes, or
+  personal sites. Their phone apps, API callers or own accounts would break.
+- A tunnel route that points straight at a container skips every gate.
+- The forward-auth app is admin only. Family-facing apps (FAITH, ALLGlance,
+  Coinpile) need their own Authentik app with the family groups before they get
+  a gate, or family members are locked out.
+- Apps that trust `X-authentik-*` headers must check that the request came
+  from the reverse proxy (phase 3 plan). The proxy overwrites those headers on
+  gated paths and strips them on bypass paths.
+- Vikunja's OIDC stays off: it would create users ALLGlance doesn't know.
+
+## Where to read more
+
+- The Authentik repo's `README.md` (layout, apps, rollback) and
+  `docs/phase3-header-login.md` (how F.A.I.T.H, T.I.T.A.N, Overseer, ALLGlance,
+  Coinpile, Radio Tower and Alexandria could trust the login). Both are on
+  Unraid, not GitHub.
+- [Who talks to whom](../docs/connections.md#login-authentik)

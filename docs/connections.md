@@ -148,6 +148,22 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | L.A.B (Live Argos Board) → Argos | runs speed chats, checklists and llama-bench on each PC, reads GPUs | HTTP, Argos key from an env var named in `benchboard.yaml` |
 | L.A.B → Workshop | shows and steers the queue on its `/workshop` page | `/api`, `WORKSHOP_KEY` |
 
+## Login (Authentik)
+
+One family login since 2026-12-13 ([Authentik](../systems/authentik.md)).
+Every app below keeps its own local admin login as a break-glass.
+
+| From → To | What for | How |
+|---|---|---|
+| Immich, Mealie, Forgejo, Grafana, Mattermost, Homebox, Audiobookshelf → Authentik | "Sign in with Authentik" | OIDC; role from the Authentik group where the app has roles (Forgejo, Grafana, Mealie: `admin`) |
+| Reverse proxy → Authentik | login in front of admin tools that have none of their own (and Argos's UI, Radio Tower, Odysseus) | forward auth, domain mode, embedded outpost; `admin` group only; API paths bypass |
+| Authentik → Pondering Orb | Orb sits behind Authentik | proxy provider, `admin` only |
+| Reverse proxy → gated apps | who is signed in | `X-authentik-username`, `-groups`, `-email` headers. Nothing reads them yet (phase 3 plan) |
+| Authentik → FAITH, HA, wiki, ALLGlance, Coinpile | roster | read-only report (`roster/sync.sh`); adding a person is done by hand |
+
+Not on Authentik, on purpose: Home Assistant, Vaultwarden, Obsidian LiveSync,
+MCP servers, the Plaid gateway, Plex, Seerr, Hermes.
+
 ## Devices
 
 | From → To | What for | How |
