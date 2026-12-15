@@ -8,7 +8,7 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
 
 - **Repo:** [Wizard815/B.M.O](https://github.com/Wizard815/B.M.O) (Go)
 - **Runs on:** Unraid, port 8070, one small container (the lab). Test runs live in [Workshop](workshop.md); standalone it can still keep its own rootless Docker
-- **Status:** built; runs on Workshop tried end to end on cloud Docker (game, FPS, screenshots, live view); Unraid deploy untested, GPU runs on hold, as of 2026-12-13 (playtests and vision on PR 2)
+- **Status:** built; runs on Workshop tried end to end on cloud Docker (game, FPS, screenshots, live view); Unraid deploy untested, GPU runs on hold, as of 2026-12-15 (playtests, vision and the C# runner on PR 2)
 
 ## What it does
 
@@ -22,6 +22,9 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
   plays by sight (Lumine2 through Argos, in lockstep: the game pauses while
   the model looks). On [PR 2](https://github.com/Wizard815/B.M.O/pull/2), not
   merged yet (2026-12-13).
+- C# (Godot .NET) games run on a second runner image with .NET (picked by
+  itself when the game has a `.csproj`); GDScript games on the normal one.
+  Godot only: Unity and Unreal games aren't supported (PR 2, 2026-12-15).
 
 ## Talks to
 
