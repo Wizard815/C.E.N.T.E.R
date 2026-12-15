@@ -59,6 +59,7 @@ behind it. Off-the-shelf.
   | Radio Tower | the radio address | admin | Wizard's session |
   | Alexandria | none yet (players without Authentik use it) | | code ready, switched off |
   | Argos | the gated UI | admin | nothing to change: its keys guard `/v1` and `/api` |
+  | Omi (phone app) | its own server address | the person with a local Omi account | the app's username/password screen also takes the Authentik password; the server checks it against Authentik's login flow (no app update; MFA would break it) |
 
   Nobody is created by a login: each app's own people list still decides who
   exists. The secret lives only in the reverse proxy and each app's env.
