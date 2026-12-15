@@ -7,7 +7,7 @@ conversations as fine-tuning sets. The long-term goal: enough data to train a
 model on how this house works.
 
 - **Repo:** [Wizard815/overseer](https://github.com/Wizard815/overseer) (private, Go)
-- **Runs on:** Unraid, port 8099, one container: Postgres and a read-only Docker gate run inside it; Grafana on 3033 (optional)
+- **Runs on:** Unraid, port 8099, one container: Postgres and a read-only Docker gate run inside it; Grafana on 3033 (optional; signs in with [Authentik](authentik.md), group `admin` → Admin, `parent` → Viewer)
 - **Status:** built; capture on the real box still has gaps, as of 2026-12-04
 
 ## What it does

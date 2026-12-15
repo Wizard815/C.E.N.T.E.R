@@ -11,6 +11,8 @@ How code moves: Wizard's forks, their upstreams, and the private Git forge.
   GitHub and release builds there.
 - **Runners:** `forgebot-1` (`ubuntu-latest`, 2 at a time) and `forgebot-2`
   (`gpu`, 1 at a time, P4 and an MI50).
+- **Sign-in:** Forgejo has a "Sign in with Authentik" source (`authentik`);
+  Authentik group `admin` makes a site admin. Local logins stay.
 
 - **Status:** running, as of 2026-12-03
 

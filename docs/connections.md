@@ -156,6 +156,7 @@ Every app below keeps its own local admin login as a break-glass.
 | From → To | What for | How |
 |---|---|---|
 | Immich, Mealie, Forgejo, Grafana, Mattermost, Homebox, Audiobookshelf → Authentik | "Sign in with Authentik" | OIDC; role from the Authentik group where the app has roles (Forgejo, Grafana, Mealie: `admin`) |
+| Cloudflare Access → Authentik | login method for every public admin route | OIDC, `groups` claim; Access policy "Admin" accepts group `admin` |
 | Reverse proxy → Authentik | login in front of admin tools that have none of their own (and Argos's UI, Radio Tower, Odysseus) | forward auth, domain mode, embedded outpost; `admin` group only; API paths bypass |
 | Authentik → Pondering Orb | Orb sits behind Authentik | proxy provider, `admin` only |
 | Reverse proxy → gated apps | who is signed in | `X-authentik-username`, `-groups`, `-email` headers. Nothing reads them yet (phase 3 plan) |
