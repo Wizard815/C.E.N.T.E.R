@@ -24,7 +24,11 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
   merged yet (2026-12-13).
 - C# (Godot .NET) games run on a second runner image with .NET (picked by
   itself when the game has a `.csproj`); GDScript games on the normal one.
-  Godot only: Unity and Unreal games aren't supported (PR 2, 2026-12-15).
+  Other engines (Unity, Unreal) and exported Godot games: B.M.O runs the
+  Linux build and plays it from outside (keys, mouse, screenshots, log), so
+  the button masher, agents and the vision playtest work; to-do lists and
+  advanced checks stay Godot only. Only tried with a small test game so far
+  (PR 2, 2026-12-15).
 
 ## Talks to
 
