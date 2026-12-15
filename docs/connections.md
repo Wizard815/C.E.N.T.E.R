@@ -88,7 +88,7 @@ flowchart TB
 | Radio Tower | `radio` | `radio` | everything (stand-up, picking an op) | optional; off with `RADIO_MODEL_CALLS=off` |
 | UpstreamManager | any | `upstream-manager` | memory work (facts, day logs, cleanup) | |
 | Odysseus | any | `Odysseus` | nothing | self-hosted servers only |
-| Omi | `whisper-1`, `omi`, `omi-embed` | `omi` | summaries, embeddings, retries (hold-to-ask sends `high`) | new code (omi-local PR #40); off with `OMI_MODEL_CALLS=off`. The old fork sent no headers |
+| Omi | `whisper-1`, `omi`, `omi-embed`, optional voice model (`/upstream/<model>/embed`) | `omi` | summaries, embeddings, retries (hold-to-ask sends `high`) | new code (omi-local PR #40); off with `OMI_MODEL_CALLS=off`. The old fork sent no headers |
 | Hermes image tool (`image_gen` plugin `openai`) | `img-pixel`, `img-sdxl`, ... | as Hermes | nothing | set `image_gen.openai.base_url` to Argos `/v1`; pictures come from ComfyUI |
 | Any app, 3D | `mesh-dnd`, `mesh-image`, ... | its own | nothing | `/v1/meshes/generations`, answers a GLB; Argos runs it on ComfyUI through `argos-comfy` |
 
@@ -135,7 +135,7 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | Coinpile → Firefly III, Plaid connector | read money, remote-control bank sync | Firefly token, connector admin |
 | Plaid connector → Firefly III | approved accounts and transactions | Firefly token |
 | Omi → wiki, ALLGlance, Argos, Hermes, Studio, Orb, Coinpile | opt-in per user in Omi settings (old fork) | each app's token |
-| Omi (new) → Overseer, ALLGlance, wiki, Mattermost; hold-to-ask → FAITH | conversations, to-dos, summaries, recap DM, answers | retrying outbox; Overseer ingest token, the person's own ALLGlance/wiki/FAITH tokens, bot token |
+| Omi (new) → Overseer, ALLGlance, wiki, Mattermost; hold-to-ask → FAITH | conversations, day summaries, to-dos (done synced back), calendar plans (dayGLANCE), summaries, recap DM, answers | retrying outbox; Overseer ingest token, the person's own ALLGlance/wiki/FAITH tokens, bot token |
 | Hermes, FAITH, Studio → Omi (new) | read one person's conversations | `/mcp`, `omi_read_` key |
 | A.U.T.O agents → A.U.T.O hub | reports, fix jobs | agents dial out; join keys; stick keys are look-only |
 | T.I.T.A.N → A.U.T.O hub | the owners' A.U.T.O tab: machines, looks, fixes, Yes/No | run gateway `/v1/runs`, `titan` key; `approve` scope for the Yes; owners only |
