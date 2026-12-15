@@ -32,6 +32,7 @@ the whole stack. Off-the-shelf (HAOS). Wizard's apps plug into it.
   | `coinpile.yaml` | Coinpile summary (12 sensors), alerts, bills |
   | `allglance.yaml` | today, tasks, chores, milestones; scripts `allglance_add_task` and `allglance_done_task` |
   | `alerts.yaml` | `script.homelab_alert` → Wizard's phone, plus 8 automations: stack down/up, machines, storage, heat, money, Unraid alerts, FAITH, backups. Each has a toggle on the Homelab Server view |
+| `authentik.yaml` | `binary_sensor.authentik` (the family login up or down). Login alerts arrive by webhook from [Authentik](authentik.md) (failed or suspicious sign-ins) into `automation.authentik_login_alert` → `script.homelab_alert`, at most one per 5 minutes |
 
 - **Dashboards:**
 

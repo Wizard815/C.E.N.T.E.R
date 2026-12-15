@@ -52,6 +52,8 @@ behind it. Off-the-shelf.
 | Reverse proxy (NPM) | forward auth on gated hosts | `auth_request` to the embedded outpost; a managed block in each host's advanced config |
 | Cloudflare tunnel | the login from outside the house | public hostname `auth.*` → `authentik-server:9000`. Tunnel routes for gated apps must go to NPM, not straight to the container, or they skip the login |
 | The OIDC apps above | sign-in | OIDC, issuer `/application/o/<app>/` |
+| Home Assistant | login alerts to Wizard's phone; up/down tile | webhook (local only) from a notification rule for the `admin` group: failed and suspicious sign-ins |
+| T.I.T.A.N | health check `authentik` | HTTP `/-/health/live/` |
 | FAITH, Home Assistant, wiki, ALLGlance, Coinpile | roster | `roster/sync.sh` is a read-only report of who is missing where; adding a person stays a manual step |
 
 ## Rules that matter
