@@ -47,5 +47,5 @@ goes stale fast.
 - **DASH gateway:** built in D.A.S.H `gateway/` but not deployed; Wizard's
   current container still has to be swapped for it. T.I.T.A.N's
   `/api/glance` waits on T.I.T.A.N PR #1.
-- **Omi:** re-encrypting an old install under a private key.
+- **Omi:** rebuilt as new code (omi-local PR #40). Open: phone app untested, SD card sync waits on the pendant's firmware version, no Radio Tower desk, Overseer/FAITH/D.A.S.H move to the new API. The old fork's encryption key item ends with it.
 - **Argos:** the activity table grows forever when persistent.

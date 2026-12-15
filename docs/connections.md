@@ -1,6 +1,6 @@
 # Who talks to whom
 
-_As of 2026-12-12._ Each row is one connection: who starts it, who answers,
+_As of 2026-12-15._ Each row is one connection: who starts it, who answers,
 what for, and how it's authenticated. There's no single sign-on: every app has
 its own tokens and logins.
 
@@ -88,7 +88,7 @@ flowchart TB
 | Radio Tower | `radio` | `radio` | everything (stand-up, picking an op) | optional; off with `RADIO_MODEL_CALLS=off` |
 | UpstreamManager | any | `upstream-manager` | memory work (facts, day logs, cleanup) | |
 | Odysseus | any | `Odysseus` | nothing | self-hosted servers only |
-| Omi | any | none (Argos goes by its key or User-Agent) | nothing | through its own merge proxy |
+| Omi | `whisper-1`, `omi`, `omi-embed` | `omi` | summaries, embeddings, retries (hold-to-ask sends `high`) | new code (omi-local PR #40); off with `OMI_MODEL_CALLS=off`. The old fork sent no headers |
 | Hermes image tool (`image_gen` plugin `openai`) | `img-pixel`, `img-sdxl`, ... | as Hermes | nothing | set `image_gen.openai.base_url` to Argos `/v1`; pictures come from ComfyUI |
 | Any app, 3D | `mesh-dnd`, `mesh-image`, ... | its own | nothing | `/v1/meshes/generations`, answers a GLB; Argos runs it on ComfyUI through `argos-comfy` |
 
@@ -134,7 +134,9 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | Hermes / UpstreamManager → Forgejo | repos, runner jobs | `FORGE_URL`/`FORGE_TOKEN`; jobs get a read-only token only |
 | Coinpile → Firefly III, Plaid connector | read money, remote-control bank sync | Firefly token, connector admin |
 | Plaid connector → Firefly III | approved accounts and transactions | Firefly token |
-| Omi → wiki, ALLGlance, Argos, Hermes, Studio, Orb, Coinpile | opt-in per user in Omi settings | each app's token |
+| Omi → wiki, ALLGlance, Argos, Hermes, Studio, Orb, Coinpile | opt-in per user in Omi settings (old fork) | each app's token |
+| Omi (new) → Overseer, ALLGlance, wiki, Mattermost; hold-to-ask → FAITH | conversations, to-dos, summaries, recap DM, answers | retrying outbox; Overseer ingest token, the person's own ALLGlance/wiki/FAITH tokens, bot token |
+| Hermes, FAITH, Studio → Omi (new) | read one person's conversations | `/mcp`, `omi_read_` key |
 | A.U.T.O agents → A.U.T.O hub | reports, fix jobs | agents dial out; join keys; stick keys are look-only |
 | T.I.T.A.N → A.U.T.O hub | the owners' A.U.T.O tab: machines, looks, fixes, Yes/No | run gateway `/v1/runs`, `titan` key; `approve` scope for the Yes; owners only |
 | Hermes, scripts → A.U.T.O, T.I.T.A.N, Overseer | start, follow, stop runs | run gateway, one bearer key per caller ([run gateway](run-gateway.md)) |
@@ -184,7 +186,7 @@ MCP servers, the Plaid gateway, Plex, Seerr, Hermes.
 
 Pull collectors: Argos (captures, metrics, callers, scheduler), Home Assistant, Unraid,
 Docker, Hermes, FAITH (action log), Omi (transcripts, day summaries,
-memories), T.I.T.A.N (events with pseudonyms), Immich (counts only), fan-bridge,
+memories; the new Omi pushes to `/api/ingest` instead), T.I.T.A.N (events with pseudonyms), Immich (counts only), fan-bridge,
 Forgejo (PR diffs and reviews, opt-in), deep checks of Home Assistant, the
 house, Plex and the Hermes box (state and numbers).
 
