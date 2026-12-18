@@ -135,7 +135,7 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | Coinpile → Firefly III, Plaid connector | read money, remote-control bank sync | Firefly token, connector admin |
 | Plaid connector → Firefly III | approved accounts and transactions | Firefly token |
 | Omi → wiki, ALLGlance, Argos, Hermes, Studio, Orb, Coinpile | opt-in per user in Omi settings (old fork) | each app's token |
-| Omi (new) → Overseer, ALLGlance, wiki, Mattermost; hold-to-ask → FAITH | conversations, day summaries, to-dos (done synced back), calendar plans (dayGLANCE), summaries, recap DM, answers | retrying outbox; Overseer ingest token, the person's own ALLGlance/wiki/FAITH tokens, bot token |
+| Omi (new) → Overseer, ALLGlance, wiki, Mattermost, Radio Tower; hold-to-ask and wake words → FAITH | conversations, day summaries, to-dos (done synced back), calendar plans (dayGLANCE, edits and cancels sent too), summaries, recap DM, pendant news (post-only `omi` desk), answers | retrying outbox; Overseer ingest token, the person's own ALLGlance/wiki/FAITH tokens, bot token |
 | Hermes, FAITH, Studio → Omi (new) | read one person's conversations | `/mcp`, `omi_read_` key |
 | A.U.T.O agents → A.U.T.O hub | reports, fix jobs | agents dial out; join keys; stick keys are look-only |
 | T.I.T.A.N → A.U.T.O hub | the owners' A.U.T.O tab: machines, looks, fixes, Yes/No | run gateway `/v1/runs`, `titan` key; `approve` scope for the Yes; owners only |

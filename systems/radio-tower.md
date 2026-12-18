@@ -37,6 +37,7 @@ show as chips on the page. `RADIO_TAG_APPS` and `RADIO_TAG_PLACES` add names.
 | [Overseer](overseer.md) | `@overseer` lookups; every post for the timeline and training | run gateway `search` (`OVERSEER_GATEWAY_KEY_RADIO`, read); push to `/api/ingest` as `import:radio` |
 | [F.A.I.T.H](faith.md) | her kitchen news; `@faith` answers | she posts through a `type: mcp` connector to Radio Tower's `/mcp`; Radio Tower asks her `faith_ask` with a household token |
 | [Hermes](hermes.md) | read and post as Wizard's helper | Radio Tower's `/mcp`, its own desk key |
+| [Omi](omi.md) | pendant news (battery, gone quiet, firmware) in the office | `POST /v1/posts`, the `omi` desk key; post only, never reads a room. On [PR #1](https://github.com/Wizard815/radio-tower/pull/1) |
 | Mattermost | Wizard reads rooms and replies from the phone | the `radio` bot, private channels only Wizard is in; only Wizard's posts come back |
 | [Wiki](wiki.md) | each stand-up as a source in Wizard's own folder; optionally kitchen news in the household daily note | `/family-mcp` with Wizard's member token (`memory_add_source`, `memory_log`); household lines only with `RADIO_WIKI_HOUSEHOLD=on` (household/ is public in git) |
 | C.E.N.T.E.R (this wiki) | built-in help: the ❓ Help view, `@center` answers in any room, `radio_help_search`/`radio_help_read` for every desk | read-only copy from a clone (`RADIO_CENTER_DIR`) or this repo's archive (`RADIO_CENTER_URL`), every 6 hours |
