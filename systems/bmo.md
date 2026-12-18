@@ -8,7 +8,7 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
 
 - **Repo:** [Wizard815/B.M.O](https://github.com/Wizard815/B.M.O) (Go)
 - **Runs on:** Unraid, port 8070, one small container (the lab). Test runs live in [Workshop](workshop.md); standalone it can still keep its own rootless Docker
-- **Status:** built; runs on Workshop tried end to end on cloud Docker (game, FPS, screenshots, live view); Unraid deploy untested, GPU runs on hold, as of 2026-12-15 (playtests, vision and the C# runner on PR 2)
+- **Status:** built; runs on Workshop tried end to end on cloud Docker (game, FPS, screenshots, live view); Unraid deploy untested, GPU runs on hold, as of 2026-12-18 (playtests, vision and the C# runner on PR 2)
 
 ## What it does
 
@@ -32,7 +32,12 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
 - Challenges: a game prints `[bmo]` `try`/`done`/`fail` for its hard bits
   and B.M.O says "made it 2 of 14 tries", with a `too_hard` note under
   `BMO_CHALLENGE_PASS`. After a vision playtest an optional chat model on
-  Argos (`BMO_VISION_REPORT_MODEL`) writes unverified notes (PR 2).
+  Argos (`BMO_REPORT_MODEL`) writes unverified notes (PR 2).
+- Every playtest level (1, 2, 3, 5) gets that write-up, a video (ffmpeg in
+  the runner), and a to-do helper model writes steps that must parse.
+  Schedules run a game's tests every few hours, daily or after each push,
+  one at a time and never while the server is busy; a watch model may pick
+  one follow-up from a fixed list (PR 2, 2026-12-18).
 
 ## Talks to
 
@@ -40,7 +45,7 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
 |---|---|---|
 | agents | start and drive runs | `/mcp`, `BMO_TOKEN` |
 | [Workshop](workshop.md) | the run containers: one workspace per run, queue, limits, history | `/api` as caller `bmo` (`BMO_WORKSHOP_KEY` = `WORKSHOP_KEY_BMO`); runner API and noVNC through Workshop's port proxy (an exec relay, so runs have network off) |
-| [Argos](argos.md) | the vision playtest's model (Lumine2 GGUF on an MI50); only model calls B.M.O makes, off unless set (PR 2) | OpenAI `/v1/chat/completions`, `BMO_VISION_URL` + `BMO_VISION_KEY`, `X-Argos-Priority: low` |
+| [Argos](argos.md) | the vision playtest's model (Lumine2 GGUF on an MI50) and chat models for write-ups, the to-do helper and the schedule watcher; the only model calls B.M.O makes, off unless set (PR 2) | OpenAI `/v1/chat/completions`, `BMO_VISION_URL` / `BMO_MODEL_URL` + keys, `X-Argos-Priority: low` |
 | [Overseer](overseer.md) | run history | `BMO_READ_TOKEN`, `/api/runs` (collector not built) |
 | [Forgejo](forge.md) | CI smoke tests | `scripts/ci-smoke.sh` |
 
