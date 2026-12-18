@@ -7,7 +7,7 @@ tools that fit, and learns over time which ones those are.
 
 - **Repo:** [Wizard815/getmytools](https://github.com/Wizard815/getmytools) (Go)
 - **Runs on:** planned for Unraid, one container, port 8185, on `ai_net`
-- **Status:** built and tested with fakes and real models on OpenRouter, not deployed, as of 2026-12-15
+- **Status:** built and tested with fakes and real models on OpenRouter, not deployed, as of 2026-12-18
 
 ## What it does
 
@@ -15,7 +15,8 @@ tools that fit, and learns over time which ones those are.
   local command) and names each tool `<server>__<tool>`.
 - **Hands over on request.** `get_tool {want, on}` ranks tools by words,
   meaning (optional embeddings) and memory. Then a small model picks from
-  the whole toolbox (up to 150 tools; past that, the 12 closest). Handed
+  the whole toolbox (up to 400 tools; past that, the 12 closest), grouped by app under each
+  server's `about` line, then takes a second look at its pick. Handed
   tools show in the chat's tool list (`list_changed`), and `use_tool` always
   reaches them.
 - **Learns.** In a chat, it knows the earlier asks and what the chat holds.
@@ -26,6 +27,10 @@ tools that fit, and learns over time which ones those are.
 - **Test (2026-12-15)**, 99 tools and 20 asks: words alone got 6/20 right. A
   model that sees the whole toolbox got 19/20 (Gemma 4 26B) and 20/20
   (Qwen 4 35B), at about 1.1 tools per ask.
+- **House test (2026-12-18)**, 303 real tools from nine apps, on new asks:
+  Gemma 4 26B-A4B 97%, gpt-oss-20b 93%, Gemma 3 12B 88%. Use a 26B-A4B
+  class model; a 12B is not enough. See
+  [docs/house-test.md](https://github.com/Wizard815/getmytools/blob/main/docs/house-test.md).
 
 ## Talks to
 
