@@ -122,6 +122,7 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | FAITH → faith-remote | another PC's MCP tools as one connector | remote dials in with a link token |
 | HA voice → FAITH | speech to text, wake words | Wyoming |
 | FAITH, Hermes, phone brain → Atlas | truck status, weather, lights, fob, hotspot as tools | MCP at truckd `/mcp`, read or owner token; every call logged, synced to Overseer |
+| Atlas → Forgejo | self-updates from signed releases, parked on home Wi-Fi or a cable only | Forgejo releases API, optional read token, ed25519-signed `SHA256SUMS` |
 | T.I.T.A.N → titan-hands | start/restart/list containers, AMP games | private network, its own allowlist |
 | T.I.T.A.N → Hermes | incident webhook | signed hook |
 | Argos → argos-train | Models -> Train: one LoRA job at a time on the card Argos picks | `:8196` on `ai_net`, bearer `ARGOS_TRAIN_KEY` |

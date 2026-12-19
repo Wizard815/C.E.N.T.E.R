@@ -8,7 +8,7 @@ photo share, GPS, weather and OBD2. Atlas is also a DASH mod.
 
 - **Repo:** [Wizard815/A.T.L.A.S](https://github.com/Wizard815/A.T.L.A.S) (Go for `truckd`)
 - **Hardware:** Big_Mama (Pi 3B+), Lil_Guy (Seeed XIAO ESP32C6 bridge, the only always-on chip; chosen 2026-12-03), The_Juice (LTO reserve battery), USB 4G modem, two Wi-Fi radios, SSD
-- **Status:** designed, parts of `truckd` written, nothing run on the truck, as of 2026-12-03
+- **Status:** designed, parts of `truckd` written, nothing run on the truck, as of 2026-12-19
 
 ## What it does
 
@@ -42,6 +42,7 @@ photo share, GPS, weather and OBD2. Atlas is also a DASH mod.
 | Home Assistant | live state | MQTT discovery |
 | [Argos](argos.md) | answers | over home link or LTE |
 | Mattermost | alerts to `~truck`, the owner asks the truck in a DM | `atlas` bot, REST posts, token in env ([docs/mattermost.md](https://github.com/Wizard815/A.T.L.A.S/blob/main/docs/mattermost.md)) |
+| Forgejo | updates for the Pi program (and Lil_Guy firmware, not built yet) | latest release, signed `SHA256SUMS` (ed25519 update key), parked on home Wi-Fi or a cable only ([docs/updates.md](https://github.com/Wizard815/A.T.L.A.S/blob/main/docs/updates.md)) |
 
 ## Where to read more
 
