@@ -148,6 +148,7 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | B.M.O ← agents | start a game test run | one shared MCP endpoint, `BMO_TOKEN` |
 | B.M.O → Argos | vision playtest: a game-playing model (Lumine2) looks at frames and sends keys (PR 2, off unless set) | `/v1/chat/completions`, `BMO_VISION_KEY`, low priority |
 | B.M.O → Workshop | run containers for Godot tests, runner and live view through the port proxy | `/api` as caller `bmo`, `WORKSHOP_KEY_BMO` |
+| B.M.O → Forgejo | repo, branch, folder and build pick lists (read only); a Forgejo runner starts test plans with `scripts/bmo-plan.sh` (PR 2) | Forgejo API + git with the read-only `BMO_GIT_TOKEN`; runner → `POST /api/plans/{name}/run` with `BMO_TOKEN` |
 | L.A.B (Live Argos Board) → Argos | runs speed chats, checklists and llama-bench on each PC, reads GPUs | HTTP, Argos key from an env var named in `benchboard.yaml` |
 | Harnesses → getmytools → MCP servers | a model asks for tools in plain words; getmytools hands over one to three and calls them | `/mcp` or `/api` with `GMT_KEY_<NAME>`; upstream keys in `servers.json` env names; decision model via Argos |
 | L.A.B → Workshop | shows and steers the queue on its `/workshop` page | `/api`, `WORKSHOP_KEY` |

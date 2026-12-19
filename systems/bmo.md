@@ -8,7 +8,7 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
 
 - **Repo:** [Wizard815/B.M.O](https://github.com/Wizard815/B.M.O) (Go)
 - **Runs on:** Unraid, port 8070, one small container (the lab). Test runs live in [Workshop](workshop.md); standalone it can still keep its own rootless Docker
-- **Status:** built; runs on Workshop tried end to end on cloud Docker (game, FPS, screenshots, live view); Unraid deploy untested, GPU runs on hold, as of 2026-12-18 (playtests, vision and the C# runner on PR 2)
+- **Status:** built; runs on Workshop tried end to end on cloud Docker (game, FPS, screenshots, live view); Unraid deploy untested, GPU runs on hold, as of 2026-12-19 (playtests, vision and the C# runner on PR 2)
 
 ## What it does
 
@@ -35,9 +35,11 @@ screenshots, press keys and profile it. People watch on the Godot Dashboard.
   Argos (`BMO_REPORT_MODEL`) writes unverified notes (PR 2).
 - Every playtest level (1, 2, 3, 5) gets that write-up, a video (ffmpeg in
   the runner), and a to-do helper model writes steps that must parse.
-  Schedules run a game's tests every few hours, daily or after each push,
-  one at a time and never while the server is busy; a watch model may pick
-  one follow-up from a fixed list (PR 2, 2026-12-18).
+  Test plans (a game + playtests saved by name) run from the dashboard, an
+  agent (`bmo_run_plan`) or a Forgejo runner (`scripts/bmo-plan.sh`), one
+  at a time and never while the server is busy; no timers. A watch model
+  may add one follow-up from a fixed list. `BMO_FORGE_URL` fills repo,
+  branch, folder and build pick lists from Forgejo (PR 2, 2026-12-19).
 
 ## Talks to
 
