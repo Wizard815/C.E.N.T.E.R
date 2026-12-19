@@ -110,6 +110,7 @@ PC's GPUs. Argos's sidebar switch can stop all model traffic (503
 | FAITH → Home Assistant | lights, locks, sensors, voice | HA token per view |
 | FAITH → wiki | read/write notes | MCP, per-person or household wiki token |
 | FAITH → ALLGlance | calendar and tasks | MCP/REST, `alg_` person or household token |
+| HA, kiosks, phone calendars → ALLGlance | events (dayGLANCE, Household, Family), two-way | CalDAV `/caldav`, Basic with an `alg_` token as the password (planned, PR 2) |
 | FAITH → Coinpile, Orb, Immich, Homebox | money summary, tasks, photos, inventory | each app's own token; private items hidden from kids |
 | FAITH → Hermes Studio | projects and jobs for Wizard only | Studio account `owner: wizard`; Studio calls back on FAITH `/mcp` |
 | Radio Tower → T.I.T.A.N, A.U.T.O, Overseer | answers to @mentions, A.U.T.O problems, A.U.T.O fix proposals | run gateway with `radio` keys: T.I.T.A.N read (role friend), A.U.T.O read+run, Overseer read; never approve |

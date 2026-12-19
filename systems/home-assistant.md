@@ -8,7 +8,7 @@ the whole stack. Off-the-shelf (HAOS). Wizard's apps plug into it.
   backups live on the Unraid share under `HomeLab/HomeAssistant/`.
 - **Runs on:** Unraid, a HAOS VM named `HA` (port 8123; outside through the
   reverse proxy)
-- **Status:** built and running, as of 2026-12-14
+- **Status:** built and running, as of 2026-12-19
 
 ## What it does
 
@@ -58,7 +58,7 @@ the whole stack. Off-the-shelf (HAOS). Wizard's apps plug into it.
 | [Hermes](hermes.md) | house tools for the agent | own HA user and token. No events reach the agent: the plugin has no watchers |
 | [T.I.T.A.N](titan.md), A.U.T.O, Overseer, Argos, Arbiter, Unraid agent | sensors on the dashboards | REST, read keys in `secrets.yaml` |
 | [Money](money.md) | Coinpile sensors | read-only Coinpile token |
-| [ALLGlance](allglance.md) | family day, tasks, chores | household token; CalDAV waits on a Vikunja token |
+| [ALLGlance](allglance.md) | family day, tasks, chores; Household and Family calendars for the kiosks | household token; events over CalDAV `/caldav` with the `ha` token (planned, PR 2); to-do CalDAV waits on a Vikunja token |
 | [D.A.S.H](dash.md) | HA mod: chosen entities | token; toggles off by default |
 | [A.T.L.A.S](atlas.md) | truck live state | MQTT discovery (needs its own MQTT login) |
 | Mealie | shopping list | `todo` entity aliased "Shopping list" |
